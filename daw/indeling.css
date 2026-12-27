@@ -1,0 +1,109 @@
+/* De indeling van de studio: goud en diamanten, maar rustig.
+   Eén transportbalk, instrumenten, drie kolommen, mengpaneel onder.
+   Tekst altijd zwart op licht, of licht op de donkere transportbalk. */
+body.swindeling .blad > header.kop{display:none}
+body.swindeling .werkvlak{display:none}
+body.swindeling #daw{margin:10px auto 18px;max-width:1600px}
+
+/* Help-menu in de navigatie */
+.swhelp{position:relative;display:inline-block;margin-left:14px}
+.swhelp > summary{list-style:none;cursor:pointer;padding:3px 12px;border-radius:999px;font:600 12px "Josefin Sans","Segoe UI",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#111;background:linear-gradient(#fff3c4,#e8c15a);border:1px solid #5c400c}
+.swhelp > summary::-webkit-details-marker{display:none}
+.swhelplijst{position:absolute;right:0;top:calc(100% + 6px);z-index:80;width:min(420px,90vw);display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:#fffaf0;border:2px solid #a87a1e;box-shadow:0 8px 24px rgba(0,0,0,.3);color:#111;text-transform:none;letter-spacing:0}
+.swhelplijst a{color:#111;font:600 14px "Segoe UI",Arial,sans-serif;text-decoration:none;padding:6px 8px;border-radius:6px;border:1px solid #e3d3a8}
+.swhelplijst a:hover{background:#fff3c4}
+.swhelpblok{border:1px solid #e3d3a8;border-radius:6px;padding:6px 8px;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#111}
+.swhelpblok summary{cursor:pointer;font-weight:600}
+
+/* Nu klinkt en de rij instrumenten */
+.swnurij{margin:8px 0 0}
+.swnurij .nubalk{position:static;margin:0;border-radius:10px;border:2px solid #a87a1e}
+.swinstrumenten{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;border:2px solid transparent;
+  background:linear-gradient(#fffaf0,#f3e8cf) padding-box,linear-gradient(135deg,#fff3c4,#a87a1e,#fff3c4,#5c400c) border-box}
+.swkop{font:700 11px "Josefin Sans","Segoe UI",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#111;margin-right:6px}
+.swinstrumenten #tvakSolo{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0;margin:0;box-shadow:none}
+.swinstrumenten #tvakSolo button{font:700 12px "Segoe UI",Arial,sans-serif;color:#111;padding:6px 12px;border-radius:999px;border:2px solid transparent;cursor:pointer;
+  background:linear-gradient(180deg,#fffaf0,#efe3c6 60%,#d9c79c) padding-box,linear-gradient(180deg,#fff3c4,#a87a1e) border-box;box-shadow:0 2px 0 #5c400c}
+.swinstrumenten #tvakSolo button:hover{background:linear-gradient(180deg,#fff3c4,#f2d27a) padding-box,linear-gradient(180deg,#fff3c4,#a87a1e) border-box}
+.swinstrumenten #tvakSolo button::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;background:url("../fotos/diamant_klein.png") center/contain no-repeat}
+
+/* drie kolommen */
+body.swindeling .dawvlak{display:grid;grid-template-columns:330px minmax(0,1fr) 340px;gap:10px;align-items:start}
+.swlinks,.swmidden,.swgekozen{min-width:0}
+.swlinks,.swgekozen{border-radius:12px;border:2px solid transparent;padding:8px;
+  background:linear-gradient(#fffaf0,#f6ecd5) padding-box,linear-gradient(160deg,#fff3c4,#a87a1e,#fff3c4) border-box;max-height:calc(100vh - 120px);overflow:auto}
+.swgekozen{position:sticky;top:110px}
+.swtabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.swtab{flex:1 1 auto;font:700 12px "Segoe UI",Arial,sans-serif;color:#111;padding:5px 8px;border-radius:8px;border:1px solid #a87a1e;background:#fffdf7;cursor:pointer}
+.swtab.aan{background:linear-gradient(#fff3c4,#e8c15a);box-shadow:inset 0 0 0 1px #5c400c}
+.swpaneel > *{margin:0 !important;max-width:100% !important}
+/* de pads in een smalle kolom: vier naast elkaar, zonder houten wangen */
+.swpaneel #kast{padding:6px !important;width:auto !important}
+.swpaneel #kast .wang,.swpaneel #kast .plaatje-naam{display:none}
+.swpaneel #kast .rooster{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:5px !important}
+.swpaneel .biebkast{padding:4px !important}
+.swpaneel .biebkast .wang{display:none}
+.swleeg{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#111;margin:6px 0}
+.swnaarspoor{width:100%;margin:6px 0}
+.swgekozen #fxbak,.swgekozen #knipbak{position:static !important;width:auto !important;max-width:none !important;margin:8px 0 0 !important;box-shadow:none !important}
+
+/* mengpaneel met de uitgang */
+.swuitgang{margin:10px 0 0;padding:8px 10px;border-radius:10px;border:1px solid #a87a1e;background:#fffdf7;color:#111}
+.swuitgang > summary{cursor:pointer;font:700 12px "Segoe UI",Arial,sans-serif;letter-spacing:.08em}
+
+/* pluginvensters met oude delen */
+.swblokken{display:grid;gap:10px;padding:8px}
+.swblokken .blok,.swblokken .tvak{background:#fffaf0;color:#111;border:1px solid #a87a1e;border-radius:10px;padding:10px 12px}
+
+.swbronnen{max-width:1600px;margin:0 auto 30px;padding:8px 12px;font:13px/1.5 "Segoe UI",Arial,sans-serif;color:#111}
+.swbronnen summary{cursor:pointer;font-weight:600}
+
+@media (max-width:1250px){body.swindeling .dawvlak{grid-template-columns:300px minmax(0,1fr)}.swgekozen{grid-column:1 / -1;position:static;max-height:none}}
+@media (max-width:820px){body.swindeling .dawvlak{grid-template-columns:1fr}.swlinks{max-height:none}}
+.swtab,.swtab.aan{color:#111 !important;text-shadow:none !important}
+.swinstrumenten #tvakSolo{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;min-height:0 !important}
+.swinstrumenten #tvakSolo::before,.swinstrumenten #tvakSolo::after{display:none !important}
+/* de pads: de kolom wordt breder zolang het tabblad Pads open is */
+body.swindeling .dawvlak:has(.swpaneel[data-tab="pads"]:not([hidden])){grid-template-columns:420px minmax(0,1fr) 320px}
+.swpaneel #kast{overflow-x:auto}
+
+/* het effectenpaneel in de smalle kolom Gekozen: kop boven elkaar, per soort de naam boven de knoppen, kleine knoppen */
+.swgekozen #fxbak{padding:10px !important;background:#fffaf0 !important;border:1px solid #a87a1e !important;border-radius:10px}
+.swgekozen #fxbak .knipkop{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0 0 8px !important;border-bottom:1px solid #e3d3a8}
+.swgekozen #fxbak .knipkop b{font:700 15px "Segoe UI",Arial,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:#111 !important;-webkit-text-fill-color:#111 !important;background:none !important;text-shadow:none !important}
+.swgekozen #fxbak .knipkop .knoppen{display:flex;flex-wrap:wrap;gap:4px;margin:0 !important}
+.swgekozen #fxbak button{padding:3px 8px !important;font-size:11px !important;letter-spacing:.04em !important;min-width:0 !important;margin:0 !important}
+.swgekozen #fxbak h3{font:700 11px "Josefin Sans","Segoe UI",Arial,sans-serif !important;letter-spacing:.14em !important;margin:10px 0 6px !important;color:#111 !important}
+.swgekozen #fxbak .fxfamilie,.swgekozen #fxbak #fxKnoppen > div{display:block !important;padding:6px 0 !important;border-top:1px dashed #d8c69a !important}
+.swgekozen #fxbak .fxfamilienaam,.swgekozen #fxbak #fxKnoppen > div > span:first-child,.swgekozen #fxbak #fxKnoppen label{display:block !important;width:auto !important;margin:0 0 4px !important;font-size:10px !important;letter-spacing:.12em !important;color:#333 !important}
+.swgekozen #fxbak .knoppen,.swgekozen #fxbak #fxKnoppen > div > div{display:flex !important;flex-wrap:wrap !important;gap:4px !important}
+.swgekozen #fxbak #fxKnoppen{display:block !important}
+.swgekozen #fxbak .pitchrij{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.swgekozen #fxbak .pitchrij input{flex:1 1 120px}
+.swgekozen #fxbak .hint{font-size:12px !important;line-height:1.4}
+
+/* Woorden: meldregel onder de knoppen en de effecten per stuk */
+.woordstatus{margin:6px 0 8px;padding:8px 12px;border-radius:8px;background:#fffaf0;border:1px solid #a87a1e;color:#111 !important;font:14px/1.45 "Segoe UI",Arial,sans-serif}
+.woordstatus.flits{animation:woordflits .9s ease-out}
+@keyframes woordflits{from{background:#fff0b3}to{background:#fffaf0}}
+.woordfx{font:italic 600 11px "Segoe UI",Arial,sans-serif;color:#111;background:#f2d27a;border-radius:999px;padding:1px 7px;margin:0 4px}
+nav.hoofdmenu a.merk,nav a.merk{text-decoration:none;border:0;background:none;cursor:pointer}
+
+/* Gitaar: eigen aanslagen en de hendels */
+.gitaarcellen{display:grid;grid-template-columns:repeat(16,26px);gap:3px}
+.gitaarcellen .gcel{height:28px;padding:0;border-radius:5px;border:1px solid #a87a1e;background:#fffdf7;color:#111;font:700 14px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.gitaarcellen .gcel.tel{border-color:#5c400c;box-shadow:inset 0 0 0 1px #e8c15a}
+.gitaarcellen .gcel.vol{background:linear-gradient(#ffd27a,#c8922a)}
+.ghendel{position:relative;flex:1 1 260px;max-width:420px;height:22px;border-radius:999px;background:linear-gradient(#2a2016,#4a3a26);border:1px solid #a87a1e;cursor:ew-resize;touch-action:none}
+.ghendel.veert::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;background:rgba(255,243,196,.5)}
+.ghendel i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#c8922a 70%,#5c400c);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.gitaarrij .gitaarlabel{min-width:90px}
+
+/* 12-11-2026: smalle schermen (telefoon, tablet staand): niets breder dan het scherm */
+@media (max-width:820px){
+  body.swindeling .dawvlak,body.swindeling .dawvlak:has(.swpaneel[data-tab="pads"]:not([hidden])){grid-template-columns:minmax(0,1fr) !important}
+  body.swindeling .swlinks,body.swindeling .swgekozen,body.swindeling .swmidden{max-width:100%;min-width:0;grid-column:1 / -1;position:static}
+  body.swindeling .swmenulijst{position:fixed !important;left:12px !important;right:12px !important;width:auto !important;max-width:none;top:auto}
+  body.swindeling .synth{max-width:100%;overflow-x:auto}
+  body.swindeling .swpaneel #kast .rooster{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}

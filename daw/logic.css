@@ -1,0 +1,189 @@
+/* De Logic-indeling (11 november 2026, Anne: "maak het zoals Logic Pro").
+   De studio vult het venster: een smalle werkbalk bovenin, de sporen als hoofdvlak over de hele
+   hoogte, links de bibliotheek en rechts de inspecteur (allebei in te klappen), onderin de mixer
+   als lade. Plugins zijn zwevende vensters over de sporen heen, te verslepen aan hun kop. */
+body.swlogic { overflow: hidden }
+body.swlogic #daw { position: fixed; left: 0; right: 0; top: var(--navh, 52px); bottom: 0; margin: 0; max-width: none; display: flex; flex-direction: column; gap: 0; padding: 0; background: #ece6d8; z-index: 5 }
+body.swlogic .swbronnen { display: none }
+
+/* werkbalk */
+body.swlogic .dawtransport { position: static; border-radius: 0; padding: 4px 10px; gap: 6px 10px; flex-wrap: nowrap; overflow-x: auto; min-height: 50px }
+body.swlogic .dawtransport > * { flex-shrink: 0 }
+body.swlogic .swrij2 { display: flex; align-items: center; gap: 10px; padding: 3px 10px; background: #f6f1e6; border-bottom: 1px solid #c9bfa8; flex-wrap: nowrap; overflow-x: auto }
+body.swlogic .swrij2 .swinstrumenten { margin: 0; padding: 0 8px 0 0; border: 0; background: none; flex-shrink: 0 }
+body.swlogic .swrij2 .swnurij { margin: 0; flex: 1; min-width: 0 }
+body.swlogic .swrij2 .swnurij .nubalk { border-width: 1px; padding: 2px 8px }
+.swpanelknoppen { display: flex; gap: 4px; margin-left: auto }
+.swpanelknoppen button { font: 700 11px "Segoe UI", Arial, sans-serif; letter-spacing: .06em; padding: 4px 9px; border-radius: 6px; border: 1px solid #a87a1e; background: #fffdf7; color: #111; cursor: pointer }
+.swpanelknoppen button.aan { background: linear-gradient(#fff3c4, #e8c15a); box-shadow: inset 0 0 0 1px #5c400c }
+
+/* het vlak: bibliotheek, sporen, inspecteur */
+body.swlogic .dawvlak { flex: 1; min-height: 0; display: grid !important; grid-template-columns: 300px minmax(0, 1fr) 320px; gap: 0; align-items: stretch }
+body.swlogic .dawvlak:has(.swpaneel[data-tab="pads"]:not([hidden])) { grid-template-columns: 420px minmax(0, 1fr) 320px }
+body.swlogic #daw.zonder-links .dawvlak { grid-template-columns: 0 minmax(0, 1fr) 320px }
+body.swlogic #daw.zonder-rechts .dawvlak { grid-template-columns: 300px minmax(0, 1fr) 0 }
+body.swlogic #daw.zonder-links.zonder-rechts .dawvlak { grid-template-columns: 0 minmax(0, 1fr) 0 }
+body.swlogic #daw.zonder-links .swlinks, body.swlogic #daw.zonder-rechts .swgekozen { width: 0; min-width: 0; padding: 0; border: 0; overflow: hidden; visibility: hidden }
+body.swlogic .swlinks, body.swlogic .swgekozen { max-height: none; height: 100%; border-radius: 0; border: 0; border-right: 1px solid #c9bfa8; overflow: auto; position: static; background: #f6f1e6 }
+body.swlogic .swgekozen { border-right: 0; border-left: 1px solid #c9bfa8 }
+body.swlogic .swmidden { display: flex; flex-direction: column; min-height: 0; height: 100%; background: #fffdf7 }
+body.swlogic .swmidden .dawtijdlijn { flex: 1; min-height: 0; max-height: none !important; height: auto; border: 0; border-radius: 0 }
+body.swlogic .swmidden .dawtheorie { margin: 0; border-radius: 0; border: 0; border-top: 1px solid #c9bfa8; padding: 4px 12px; font-size: 12px }
+
+/* de mixer als lade */
+body.swlogic .dawmix { margin: 0; border: 0; border-top: 2px solid #a87a1e; border-radius: 0; max-height: 36vh; overflow: auto; display: none }
+body.swlogic #daw.met-mixer .dawmix { display: block }
+body.swlogic .dawmix > summary { display: none }
+
+/* zwevende pluginvensters */
+body.swlogic .synthmodal { position: fixed; inset: auto; left: 0; top: 0; width: 0; height: 0; padding: 0; background: none; display: block; overflow: visible; z-index: 70; pointer-events: none; box-shadow: none; border: 0 }
+body.swlogic .synthmodal > .synthkast, body.swlogic .synthmodal > .kast { pointer-events: auto; position: fixed; left: var(--vx, 330px); top: var(--vy, 110px); width: min(1000px, 64vw); max-width: calc(100vw - 20px); max-height: calc(100vh - var(--navh, 52px) - 24px); overflow: auto; margin: 0; resize: both; box-shadow: 0 18px 50px rgba(0, 0, 0, .5), 0 0 0 1px #5c400c; border-radius: 10px }
+body.swlogic .synthmodal.swvoor > .synthkast, body.swlogic .synthmodal.swvoor > .kast { z-index: 1 }
+body.swlogic .synthmodal .plaatkop { cursor: move; user-select: none }
+body.swlogic .synthmodal .plaatkop button, body.swlogic .synthmodal .plaatkop a { cursor: pointer }
+body.swlogic .synthmodal .sluitknop { cursor: pointer }
+body.metleerpad.swlogic .synthmodal { right: auto }
+
+@media (max-width: 1100px) { body.swlogic .dawvlak { grid-template-columns: 260px minmax(0, 1fr) 280px } body.swlogic .synthmodal > .synthkast { width: calc(100vw - 40px); left: 20px !important } }
+
+/* de voet Stuur je creatie: niet onder de sporen door, maar als venster via de link in de navigatie */
+body.swlogic footer.creatievoet { display: none }
+body.swlogic.met-creatie footer.creatievoet { display: block; position: fixed; z-index: 75; left: 50%; top: calc(var(--navh, 52px) + 40px); transform: translateX(-50%); width: min(960px, 92vw); max-height: calc(100vh - var(--navh, 52px) - 60px); overflow: auto; box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px #5c400c; border-radius: 10px; background: #f6f1e6 }
+body.swlogic .blad { position: static }
+/* Nu klinkt in de tweede rij: compact */
+body.swlogic .swrij2 .nubalk { height: 42px; min-height: 0; padding: 0 10px; gap: 10px; align-items: center; border-radius: 8px; background: #2a2016 !important; border: 1px solid #a87a1e !important; box-shadow: none !important; margin: 0 }
+body.swlogic .swrij2 .nubalk > * { position: static !important }
+body.swlogic .swrij2 .nubalk::before, body.swlogic .swrij2 .nubalk::after { display: none }
+body.swlogic .swrij2 .nubalk #nuScoop { height: 30px }
+
+/* subtiel goud en diamanten: een dunne gouden lijn met kleine diamantjes onder de werkbalk en boven de mixer */
+body.swlogic .swrij2 { border-bottom: 2px solid transparent; background: linear-gradient(#f6f1e6, #f6f1e6) padding-box, linear-gradient(90deg, #fff3c4, #a87a1e, #fff3c4, #a87a1e, #fff3c4) border-box }
+body.swlogic .swrij2::after { content: ''; position: absolute; left: 0; right: 0; height: 6px; margin-top: 44px; background: url("../fotos/diamant_klein.png") center/9px 9px repeat-x; opacity: .55; pointer-events: none }
+body.swlogic .swrij2 { position: relative }
+body.swlogic .swlinks, body.swlogic .swgekozen { border-color: #d9c79c }
+body.swlogic .swkop { color: #6b4f14 }
+
+/* het oude, lege effectenvenster (de effecten staan in de inspecteur) mag niet als zwevend venster verschijnen */
+body.swlogic #fxModal { display: none !important }
+/* de pads in het venster van de sequencer: acht naast elkaar, met naam, groot genoeg om te raken */
+.sppads #kast { padding: 8px !important; width: auto !important; background: #fffdf7; border: 1px solid #d9c79c; border-radius: 10px }
+.sppads #kast .wang { display: none }
+.sppads #kast .rooster { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 8px !important }
+.sppads #kast .pad { min-height: 92px }
+.sppads #kast .plaatje-naam { display: block }
+.sppads .spkop { font-size: 11px; margin: 2px 0 6px }
+
+/* kanaalstroken zoals in Logic: inserts als donkere vakjes, een gouden rand als het effect op dit spoor staat */
+.dawinserts { width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 4px; border-radius: 6px; background: #1d1a15; box-sizing: border-box }
+.dawinsertskop { font: 700 9px "Segoe UI", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8a8070 }
+.dawinsert { font: 600 11px "Segoe UI", Arial, sans-serif; text-align: left; padding: 4px 7px; border-radius: 4px; border: 1px solid #3a342a; background: #2a2620; color: #a89f8e; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.dawinsert:hover { border-color: #8a7a5a; color: #e8d9b3 }
+.dawinsert.aan { background: linear-gradient(#f6d27a, #c9962e); color: #1d150c; border-color: #a87a1e; box-shadow: 0 0 8px rgba(232,181,74,.45) }
+.dawinsertopen { font: 600 10px "Segoe UI", Arial, sans-serif; padding: 2px 6px; border-radius: 4px; border: 1px solid #8a7a5a; background: #2a2620; color: #e8d9b3; cursor: pointer; align-self: flex-end }
+.dawstripsoort { font-size: 10px; color: #6b6052; font-style: normal; letter-spacing: .06em; text-transform: uppercase; margin-top: -2px }
+.dawstrip.gekozen { border-color: #a87a1e; background: #fff6dc }
+.dawstrip { cursor: default }
+/* de kanaalstrook in de inspecteur */
+.swkanaal { padding: 8px 10px 10px; border-bottom: 1px solid #c9bfa8; background: #f0ead9 }
+.swkanaal .dawstrip { flex: none; width: 100%; box-sizing: border-box; background: #fffdf7; border: 1px solid #d9c79c; margin-top: 6px }
+.swkanaal .dawstrip.gekozen { border-color: #a87a1e }
+.swkanaal .dawstripnaam { max-width: none }
+.swkanaal .dawfader { min-height: 0 }
+.swkanaal .dawfader canvas { display: none }
+.swkanaal .swkop { display: block }
+.swkanaaluitleg { margin: 6px 0 0; line-height: 1.4 }
+
+/* inspecteur: kanaalstrook boven, het gekozen geluid eronder */
+.swgeluidkop { padding: 8px 10px 0 }
+.swgeluidkop .swleeg { font-size: 12px; line-height: 1.4; color: #4a4036; margin: 4px 0 0 }
+body.swlogic .swgekozen #fxbak, body.swlogic .swgekozen #knipbak { margin: 6px 10px 10px !important; width: auto !important }
+body.swlogic .swpanelknoppen { margin-left: 6px; flex-shrink: 0 }
+
+/* de menu's in de tweede rij: Beats, Instrumenten, Effecten, Aansluiten; het kopje ervoor is dubbelop */
+body.swlogic .swinstrumenten > .swkop { display: none }
+body.swlogic .swrij2 .swmenu > summary { font: 700 12px "Segoe UI", Arial, sans-serif; letter-spacing: .06em; padding: 5px 12px }
+body.swlogic .swrij2 .swmenulijst { width: 300px }
+body.swlogic .swrij2 .swmenu[data-groep="Beats"] .swmenulijst { width: 340px }
+
+/* kolommen zoals Logic (Anne, 11-11-2026: "indeling zoals logic pro"): links de inspecteur met de kanaalstroken
+   van het spoor en de uitgang, in het midden de sporen, rechts de bibliotheek (zoals de loops en bestanden in Logic) */
+body.swlogic .dawvlak { grid-template-columns: 330px minmax(0, 1fr) 300px }
+body.swlogic .dawvlak:has(.swpaneel[data-tab="pads"]:not([hidden])) { grid-template-columns: 330px minmax(0, 1fr) 420px }
+body.swlogic .swgekozen { grid-column: 1; grid-row: 1; border-left: 0; border-right: 1px solid #c9bfa8 }
+body.swlogic .swmidden { grid-column: 2; grid-row: 1 }
+body.swlogic .swlinks { grid-column: 3; grid-row: 1; border-right: 0; border-left: 1px solid #c9bfa8 }
+body.swlogic #daw.zonder-links .dawvlak { grid-template-columns: 330px minmax(0, 1fr) 0 }
+body.swlogic #daw.zonder-rechts .dawvlak { grid-template-columns: 0 minmax(0, 1fr) 300px }
+body.swlogic #daw.zonder-rechts .dawvlak:has(.swpaneel[data-tab="pads"]:not([hidden])) { grid-template-columns: 0 minmax(0, 1fr) 420px }
+body.swlogic #daw.zonder-links.zonder-rechts .dawvlak { grid-template-columns: 0 minmax(0, 1fr) 0 }
+@media (max-width: 1100px) { body.swlogic .dawvlak { grid-template-columns: 290px minmax(0, 1fr) 260px } }
+/* twee kanaalstroken naast elkaar, zoals in Logic: het spoor en de uitgang */
+.swkanaal { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start }
+.swkanaal .swkop { width: 100%; margin: 0 }
+.swkanaal .dawstrip { width: calc(50% - 3px); margin-top: 0; padding: 6px 4px }
+.swkanaal .dawstrip.dawmaster { background: #f3ecd8 }
+.swkanaal .dawstripnaam { font-size: 11px; max-width: 100% }
+.swkanaal .dawstripfx { grid-template-columns: 1fr 1fr; gap: 0 }
+.swkanaal .dawstripfx .knop, .swkanaal .dawstrip > .knop { transform: scale(.85); margin: -4px 0 }
+.swkanaal .dawmasteruitleg { display: none }
+.swkanaal .swkanaaluitleg { width: 100%; margin: 2px 0 0 }
+body.swlogic .swrij2 .swpanelknoppen { margin-left: 0; margin-right: 6px; order: -1 }
+
+/* inserts: een rij effecten per strook, een keuzelijst eronder, een klein knoppenvenster per effect */
+.dawinsert.uit { opacity: .45; text-decoration: line-through }
+.dawinsert.vormers { background: linear-gradient(#f0e2c0, #d9bd80); color: #1d150c; border-color: #a87a1e }
+.dawinsertkeuze { font: 600 10px "Segoe UI", Arial, sans-serif; width: 100%; border-radius: 4px; border: 1px dashed #5a5040; background: #221f19; color: #a89f8e; padding: 3px 4px; cursor: pointer }
+.dawinsertkeuze:hover { border-color: #a87a1e; color: #e8d9b3 }
+.dawinsertpaneel { position: fixed; z-index: 120; width: 340px; background: #fffdf7; color: #2b2118; border: 1px solid #a87a1e; border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.45); padding: 10px 12px 10px }
+.dawinsertpaneelkop { display: flex; align-items: center; gap: 6px; margin-bottom: 6px }
+.dawinsertpaneelkop b { font: 700 14px "Segoe UI", Arial, sans-serif }
+.dawinsertpaneelkop .swtklein { flex: 1; font-size: 11px; line-height: 1.3 }
+.dawinsertknoppen { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: flex-start }
+.dawinsertvoet { display: flex; gap: 4px; margin-top: 6px; border-top: 1px dashed #d8c69a; padding-top: 6px }
+.dawinsertvoet .mini:last-child { margin-left: auto }
+.swkanaal .dawinsertkeuze { font-size: 9px }
+
+/* menu-lijst niet afsnijden: de tweede rij scrolde horizontaal en knipte de open menu's af (Anne: "waar is phil?", "ik kan het niet zien") */
+body.swlogic .swrij2 { overflow: visible; flex-wrap: wrap }
+body.swlogic .swrij2 .swmenu { position: relative }
+body.swlogic .swrij2 .swmenulijst { position: absolute; top: calc(100% + 4px); left: 0; z-index: 95; max-height: calc(100vh - var(--navh, 52px) - 130px); overflow: auto; width: 320px }
+body.swlogic .swrij2 .swmenu[data-groep="Beats"] .swmenulijst { width: 360px }
+body.swlogic .swinstrumenten #tvakSolo .swmenuitem { display: block; width: 100%; text-align: left; border-radius: 0; border: 0; padding: 6px 14px; margin: 0; background: none; box-shadow: none; font: 600 13px "Segoe UI", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2b2118 }
+body.swlogic .swinstrumenten #tvakSolo .swmenuitem::before { display: none }
+body.swlogic .swinstrumenten #tvakSolo .swmenuitem:hover { background: #f1e6c8 }
+body.swlogic .swrij2 .swmenugroep { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8a3814; padding: 8px 14px 3px; border-top: 1px solid #ecdfc2 }
+body.swlogic .swrij2 .swmenugroep:first-child { border-top: 0 }
+
+/* Stapjes: het raster in het knoppenvenster van de insert */
+.dawinsertpaneel.breed { width: 640px }
+.stapkop { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 6px; padding-top: 6px; border-top: 1px dashed #d8c69a }
+.stapkop .swtklein { flex-basis: 100%; font-size: 11px; color: #5a4e40 }
+.stapraster { display: flex; flex-direction: column; gap: 4px }
+.staprij { display: grid; grid-template-columns: 52px repeat(var(--n, 16), minmax(0, 1fr)); gap: 2px; align-items: end }
+.staprij b { font: 700 10px "Segoe UI", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #3b2a1e; align-self: center }
+.stapcel { position: relative; height: 34px; border: 1px solid #c9bfa8; border-radius: 4px; background: #fffdf7; overflow: hidden; cursor: ns-resize; touch-action: none }
+.stapcel.tel { border-color: #a89a7a; background: #f6efdc }
+.stapcel i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#f6d27a, #c9962e); display: block }
+.stapcel.uit i { background: #ded5c2 }
+.stapcel.nu { outline: 2px solid #c8412d; outline-offset: -2px }
+
+/* Noten: de uitleg staat boven de rol, waar je hem ziet */
+body.swlogic .notenuitleg { margin: 6px 16px 4px; font-size: 12px; line-height: 1.4; color: #3b2a1e; background: #fff6dc; border: 1px solid #e3d3a8; border-radius: 6px; padding: 6px 10px }
+body.swlogic .notenrol { max-height: calc(100vh - var(--navh, 52px) - 330px); min-height: 240px }
+
+/* Alles stil */
+.swallesstil { font: 700 11px "Segoe UI", Arial, sans-serif; letter-spacing: .06em; padding: 6px 10px; border-radius: 8px; border: 1px solid #8a7a5a; background: #2a2217; color: #e8d9b3; cursor: pointer; margin-right: 8px; flex-shrink: 0; white-space: nowrap }
+.swallesstil.aan { background: linear-gradient(#e0533d, #a3261a); border-color: #ff8a70; color: #fff; box-shadow: 0 0 10px rgba(224,83,61,.7) }
+
+/* werkbalk op een regel: de tweede rij liep om (Alles stil en REC vielen naar beneden) */
+body.swlogic .swrij2 { flex-wrap: nowrap }
+body.swlogic .swrij2 .swnurij { min-width: 0; flex: 1 1 200px; display: flex; align-items: center; overflow: hidden }
+body.swlogic .swrij2 .swnurij .nubalk { flex: 1; min-width: 0 }
+body.swlogic .swrij2 .swnurij .nubalk .nulijst { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+/* de spoorbalk bovenin een instrumentvenster */
+.swspoorbalk { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 6px 14px; background: linear-gradient(#2a2217, #1d1a15); border-bottom: 1px solid #a87a1e; color: #e8d9b3; font: 600 12px "Segoe UI", Arial, sans-serif }
+.swspoorbalk b { font: 700 10px "Segoe UI", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #c9b27a }
+.swspoorbalk select { font: 600 12px "Segoe UI", Arial, sans-serif; padding: 3px 6px; border-radius: 6px; border: 1px solid #8a7a5a; background: #fffdf7; color: #2b2118; max-width: 220px }
+.swspoorbalk .mini { font-size: 11px }
+.swspoorbalk .mini.opneem.aan { background: linear-gradient(#e0533d, #a3261a); color: #fff; border-color: #ff8a70 }
+.swspoorbalk .swtklein { color: #c9b27a; font-size: 11px }

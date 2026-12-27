@@ -1,0 +1,136 @@
+/* De DAW van Sisters with Transistors: transportbalk, bibliotheek, tijdlijn, mengpaneel, notenbewerker.
+   Goud en diamantjes zoals de rest van de studio; tekst duidelijk zwart; randen rondom. */
+.daw{position:relative;margin:10px 12px 18px;padding:12px 12px 10px;border:4px solid transparent;border-radius:14px;color:#111;
+  background:linear-gradient(#f6efdf,#efe5cc) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box;box-shadow:0 4px 14px rgba(0,0,0,.35);font:13px/1.4 "Segoe UI",Helvetica,Arial,sans-serif}
+.daw::before{content:"";position:absolute;left:22px;right:22px;top:-7px;height:11px;background:url("../fotos/diamant_zetting.png") 0 0/11px 11px repeat-x;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));animation:swtfonkel 2.8s ease-in-out infinite;pointer-events:none}
+.daw .mini{font:600 11px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.04em;padding:4px 9px;color:#111}
+.daw .mini.aan{color:#fff}
+.daw select,.daw input[type=number]{font:13px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:5px;padding:2px 4px}
+
+/* transport: blijft bovenin staan als je scrolt */
+.dawtransport{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-radius:10px;
+  border:3px solid transparent;background:linear-gradient(#2b2620,#1d1a15) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.dawtitel{display:flex;flex-direction:column;min-width:150px}
+.dawtitel .naam{font:700 20px/1.15 var(--script,cursive);outline:none;color:#f6d77e;text-shadow:0 1px 0 #000,0 0 8px rgba(255,215,120,.35)}
+.dawtitel .sub{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#d8cfb8}
+.dawknoppen{display:flex;gap:5px}
+.dawknoppen .groot{font-size:15px;min-width:38px;padding:5px 8px}
+.dawknoppen .opneem{color:#c8412d}
+.dawknoppen .opneem.aan{background:#c8412d;border-color:#c8412d;color:#fff;animation:lampje .5s ease-in-out infinite alternate}
+.dawteller{display:flex;align-items:baseline;gap:3px;padding:4px 12px;border-radius:7px;background:#0f1a14;border:2px solid #6b4f14;min-width:110px;justify-content:center;position:relative}
+.dawteller b{font:700 22px/1 Consolas,"Courier New",monospace;color:#7dffb0;text-shadow:0 0 6px rgba(77,255,154,.6)}
+.dawteller span{color:#7dffb0}
+.dawteller i{position:absolute;bottom:-14px;font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#d8cfb8}
+.dawveld{display:flex;align-items:center;gap:5px;color:#f4ecd8;font-size:12px}
+.dawveld span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d8cfb8}
+.dawveld input[type=number]{width:4.2em}
+.dawmenu{display:flex;gap:4px;margin-left:auto}
+.dawtheorie{display:flex;gap:10px;align-items:baseline;margin:10px 2px 8px;padding:7px 12px;border-radius:8px;border:2px solid transparent;
+  background:linear-gradient(#fffdf6,#fffdf6) padding-box, linear-gradient(135deg,#f1dfa3,#b8933f,#fff6d6,#a07a25) border-box;font-size:14px;color:#111;min-height:1.6em}
+.dawtheorie b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b4f14;white-space:nowrap}
+
+/* hoofdvlak: bibliotheek links, tijdlijn rechts */
+.dawvlak{display:grid;grid-template-columns:220px 1fr;gap:10px;align-items:start}
+@media (max-width:900px){ .dawvlak{grid-template-columns:1fr} }
+.dawbieb{max-height:430px;overflow:auto;border:2px solid #c9bfa8;border-radius:8px;background:#fffdf7;padding:6px}
+.dawbiebblok{margin-bottom:6px}
+.dawbiebblok summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3b2a1e;padding:3px 0}
+.dawitem{display:grid;grid-template-columns:10px 1fr auto;gap:6px;align-items:center;padding:4px 6px;margin:2px 0;border:1px solid #d9cfb8;border-radius:6px;background:#fff;cursor:grab;user-select:none}
+.dawitem:hover{border-color:#b8933f;background:#fffaf0}
+.dawitem i{width:10px;height:10px;border-radius:50%}
+.dawitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#111}
+.dawitem em{font-style:normal;font-size:11px;color:#3b3427}
+.dawbiebleeg{font-size:12px;color:#3b3427;margin:4px}
+.dawbiebblok .mini{margin-top:4px;width:100%}
+
+.dawtijdlijn{position:relative;overflow:auto;max-height:430px;border:2px solid #c9bfa8;border-radius:8px;background:#fffdf7;min-height:200px}
+.dawliniaal{position:sticky;top:0;z-index:5;display:flex;background:#efe5cc;border-bottom:1px solid #b9ad92}
+.dawspoorkop{position:sticky;left:0;z-index:4;flex:0 0 170px;width:170px;padding:5px 8px;background:#fbf6ea;border-right:1px solid #b9ad92}
+.dawspoor .dawspoornaam::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sk,#8f8c84);margin-right:6px;vertical-align:0;border:1px solid rgba(0,0,0,.3)}
+.dawhoek{box-shadow:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#3b2a1e;display:flex;align-items:center}
+.dawbaan{position:relative;height:58px;flex:0 0 auto}
+.dawlinbaan{height:24px;cursor:pointer}
+.dawmaat{position:absolute;top:4px;font:600 11px "Segoe UI",Helvetica,Arial,sans-serif;color:#3b2a1e;padding-left:3px;border-left:1px solid #8d867d;height:20px}
+.dawlus{position:absolute;top:0;height:6px;background:rgba(184,147,63,.35);border-radius:3px}
+.dawlus.aan{background:linear-gradient(90deg,#d9a93a,#f1d27a,#d9a93a);height:7px}
+.dawspoor{display:flex;border-bottom:1px solid #e2d9c4}
+.dawspoor.gekozen .dawspoorkop{background:#fff3cf}
+.dawspoornaam{display:block;font-weight:700;color:#111;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dawspoorsub{display:flex;gap:3px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.dawspoorsub em{font-style:normal;font-size:10px;color:#3b3427;margin-right:2px}
+.dawspoorsub .mini{padding:1px 6px;font-size:10px}
+.dawspoorsub .mini.solo.aan{background:#d9a531;border-color:#d9a531}
+.dawspoorsub select{font-size:11px;max-width:100px;padding:0 2px}
+.dawmaatlijn{position:absolute;top:0;bottom:0;width:1px;background:rgba(59,42,30,.14)}
+.dawbaan.drop,.dawnieuwspoor.drop{background:rgba(241,210,122,.35)}
+.dawnieuwspoor{height:34px;line-height:34px;padding-left:180px;color:#3b3427;font-size:12px;border-bottom:1px dashed #c9bfa8}
+.dawclip{position:absolute;top:4px;height:50px;border-radius:6px;border:2px solid transparent;cursor:grab;overflow:hidden;
+  background:linear-gradient(var(--ck),color-mix(in srgb,var(--ck) 70%,#000)) padding-box, linear-gradient(135deg,#fff6d6,#b8933f,#fff2c9,#8c6a1a) border-box;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dawclip.gekozen{box-shadow:0 0 0 2px #111,0 0 10px rgba(241,210,122,.9)}
+.dawclipnaam{position:absolute;left:5px;top:2px;right:12px;font:600 11px "Segoe UI",Helvetica,Arial,sans-serif;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.dawclipbeeld{position:absolute;left:0;right:0;top:16px;bottom:2px;width:100%;height:32px;pointer-events:none}
+.dawgreep{position:absolute;right:0;top:0;bottom:0;width:8px;cursor:ew-resize;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35))}
+.dawkopnaald{position:absolute;top:0;bottom:0;left:0;width:2px;background:#c8412d;box-shadow:0 0 6px rgba(200,65,45,.8);z-index:6;pointer-events:none}
+.dawleeg{position:absolute;left:190px;top:60px;right:20px;padding:14px;border:2px dashed #c9bfa8;border-radius:10px;color:#111;font-size:14px;background:#fffdf7}
+.dawleeg .mini{margin:6px 6px 0 0}
+.dawzoom{position:sticky;left:calc(100% - 70px);bottom:4px;display:inline-flex;gap:3px;z-index:7;float:right}
+.dawcontext{position:fixed;z-index:200;display:flex;flex-direction:column;min-width:200px;background:#fffdf7;border:2px solid #b8933f;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:4px}
+.dawcontext button{all:unset;padding:6px 10px;border-radius:5px;cursor:pointer;color:#111;font:13px "Segoe UI",Helvetica,Arial,sans-serif}
+.dawcontext button:hover{background:#fff3cf}
+
+/* mengpaneel */
+.dawmix{margin-top:10px;border:2px solid #c9bfa8;border-radius:8px;background:#fffdf7;padding:4px 8px}
+.dawmix summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3b2a1e;padding:4px 0}
+.dawmixrij{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px}
+.dawstrip{flex:0 0 132px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:8px;border:2px solid transparent;
+  background:linear-gradient(#fbf6ea,#f3ead6) padding-box, linear-gradient(135deg,#f1dfa3,#b8933f,#fff6d6,#a07a25) border-box}
+.dawstripnaam::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sk,#8f8c84);margin-right:5px;border:1px solid rgba(0,0,0,.3)}
+.dawstripnaam{font-size:12px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.dawstripfx{display:grid;grid-template-columns:1fr 1fr;gap:0 2px}
+.dawstripfx .knop,.dawstrip>.knop{transform:scale(.92)}
+.dawfader{display:flex;gap:6px;align-items:center;height:118px}
+.dawfader input[type=range]{writing-mode:vertical-lr;direction:rtl;height:110px;width:22px}
+.dawmeter{width:8px;height:110px;border-radius:3px;border:1px solid #3b2a1e}
+.dawmeter.groot{width:14px;height:150px}
+.dawstripms{display:flex;gap:4px}
+.dawstripms .mini.solo.aan{background:#d9a531;border-color:#d9a531}
+.dawmaster{flex-basis:110px}
+.dawmasteruitleg{font-size:11px;color:#3b3427;text-align:center;margin:0}
+
+/* notenbewerker */
+.notenbalk,.notenakkoorden{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 16px}
+.notenakkoorden b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#f4ecd8;margin-right:6px}
+.notenbalk select{font:12px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:5px;padding:2px 4px}
+.notenrol{margin:4px 16px;max-height:420px;overflow:auto;border:3px solid transparent;border-radius:8px;background:linear-gradient(#fbf6ea,#fbf6ea) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box}
+.notenrol canvas{display:block;cursor:crosshair}
+.notenuitleg{margin:8px 16px 12px;padding:8px 12px;border-radius:8px;background:#fffdf6;color:#111;font:14px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;border:2px solid #b8933f}
+
+.notenakkoordrij{position:relative;height:20px;margin:2px 16px 0;padding-left:46px;font:600 12px "Segoe UI",Helvetica,Arial,sans-serif;color:#f6d77e}
+.notenakkoordrij span{position:absolute;top:2px;white-space:nowrap}
+
+/* een geluid met een effect: een gouden fx-knopje rechtsboven in de clip */
+.dawclipfx{position:absolute;right:12px;top:2px;padding:0 5px;border-radius:999px;font:700 10px/16px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:linear-gradient(#fff3c4,#e8c15a);border:1px solid #5c400c;box-shadow:0 0 6px rgba(255,214,120,.9);pointer-events:auto;cursor:help}
+.dawclip.metfx .dawclipnaam{right:40px}
+.dawclip.metfx{box-shadow:0 0 0 2px #e8c15a,0 0 10px rgba(255,214,120,.6)}
+/* een knop die nu niets kan doen, zoals Standaardklank als alles al op standaard staat */
+.plaatvoet button:disabled{opacity:.45;cursor:default;filter:grayscale(.6)}
+/* altijd zichtbaar onder de sporen: een spoor toevoegen */
+.dawspoorerbij{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid #e3d3a8;background:#fffaf0}
+.dawspoorerbij b{font:700 11px "Josefin Sans","Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#111;margin-right:4px}
+/* de uitleg bij een lege tijdlijn ligt niet meer over de knoppen; de knoppen staan in de rij Spoor toevoegen */
+.dawleeg{top:118px !important;pointer-events:none}
+.dawleeg .mini{display:none}
+.dawtijdlijn{min-height:230px}
+.dawspoorerbij{scroll-margin-top:160px}
+/* meer ruimte voor de sporen, de rij Spoor toevoegen blijft onderin zichtbaar, zoomen staat ernaast */
+.dawtijdlijn{max-height:max(430px,calc(100vh - 380px)) !important}
+.dawspoorerbij{position:sticky;bottom:0;left:0;z-index:6;padding-right:90px;box-shadow:0 -4px 8px rgba(0,0,0,.06)}
+.dawzoom{bottom:8px !important;z-index:8 !important}
+/* spoorkop: knoppen op één regel waar het kan */
+.dawspoorkop select{max-width:118px;font-size:12px !important}
+.dawspoorsub{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.dawspoorerbij{z-index:12 !important}
+/* openen: een potloodje op elk blokje */
+.dawclipopen{position:absolute;right:14px;bottom:3px;z-index:3;width:22px;height:20px;padding:0;border-radius:5px;border:1px solid #5c400c;background:#fffaf0;color:#111;font:700 12px/18px "Segoe UI",Arial,sans-serif;cursor:pointer;opacity:.9}
+.dawclipopen:hover{background:#fff3c4;opacity:1}
+.dawclipopen{right:auto;left:max(2px,calc(100% - 38px))}
