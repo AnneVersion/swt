@@ -1,0 +1,16 @@
+{
+ "id": "echoruimte",
+ "naam": "Echoruimte",
+ "soort": "instrument",
+ "uitleg": "Drie vertragingslussen om met je eigen echo te spelen",
+ "naar": "Pauline Oliveros",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "motor": "SWT.maakEchoMotor",
+ "versie": "1.0.0",
+ "datum": "2026-11-01"
+}
