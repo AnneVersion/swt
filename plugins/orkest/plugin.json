@@ -1,0 +1,16 @@
+{
+ "id": "orkest",
+ "naam": "Orkest",
+ "soort": "instrument",
+ "uitleg": "Alle instrumenten in één plugin: snaren, toetsen, blazers, strijkers, mallets en stemmen, nagebootst met Web Audio",
+ "bestanden": [
+  "plugin.js",
+  "snaar-processor.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "versie": "1.2.0",
+ "datum": "2026-11-11",
+ "naar": "het orkest, nagebootst"
+}
