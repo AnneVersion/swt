@@ -1,0 +1,15 @@
+{
+ "id": "keytar",
+ "naam": "Keytar",
+ "soort": "instrument",
+ "uitleg": "Een klavier dat je draagt als een gitaar, met een buigstrook en een klankstrook op de hals",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js",
+  "stemkast/plugin.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-01"
+}
