@@ -1,0 +1,57 @@
+/* Retro: art deco en jaren zeventig, met goud en diamanten.
+   Deze laag komt als laatste en verandert alleen het uiterlijk, nooit de werking.
+   Lettertypen: Limelight (art deco, voor titels) en Monoton (neon, voor de teller). */
+@import url("../../fonts/lettertypen.css");
+
+:root{
+  --deco: "Limelight", Georgia, serif;
+  --goud1:#fff3c4; --goud2:#e8c15a; --goud3:#a87a1e; --goud4:#5c400c;
+  --zonstraal: repeating-conic-gradient(from 0deg at 50% 120%, rgba(255,214,120,.16) 0deg 4deg, rgba(255,214,120,0) 4deg 9deg);
+}
+
+/* ---------- titels in art deco ---------- */
+.dawtitel .naam, .plaatkop .model, .stemkop .model, h1, h2, .kaarttitel, .ptitel{font-family:var(--deco) !important;letter-spacing:.04em}
+.plaatkop .model{background:linear-gradient(180deg,var(--goud1),var(--goud2) 45%,var(--goud3) 55%,var(--goud1));-webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none !important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+
+/* ---------- transportbalk: zonnestralen achter het paneel, een dubbele gouden lijst rondom ---------- */
+.dawtransport{background:var(--zonstraal) padding-box, linear-gradient(#2b2620,#1d1a15) padding-box, linear-gradient(135deg,var(--goud1),var(--goud3) 30%,var(--goud2) 50%,var(--goud4) 70%,var(--goud1)) border-box !important;
+  box-shadow:0 0 0 2px #1d1a15, 0 0 0 3px var(--goud2), 0 6px 16px rgba(0,0,0,.4) !important}
+
+/* ---------- de teller als neonbuis ---------- */
+.dawteller{background:radial-gradient(ellipse at 50% 40%,#2a1306,#0d0603) !important;border:2px solid var(--goud3) !important;box-shadow:inset 0 0 12px rgba(0,0,0,.9),0 0 0 1px var(--goud1)}
+.dawteller b,.dawteller span{color:#ffb44a !important;text-shadow:0 0 4px #ff8a1e,0 0 12px rgba(255,120,20,.7) !important}
+.dawteller b{font-family:"Monoton",Consolas,monospace !important;font-weight:400 !important;letter-spacing:.06em}
+
+/* ---------- knoppen als ivoren tiptoetsen met een gouden rand ---------- */
+.dawtransport button, .dawknoppen button, .notenbalk button, .swtplaat button.mini, .daw .mini{
+  background:linear-gradient(180deg,#fffaf0,#efe3c6 60%,#d9c79c) padding-box, linear-gradient(180deg,var(--goud1),var(--goud3)) border-box !important;
+  border:2px solid transparent !important;border-radius:6px !important;color:#111 !important;
+  box-shadow:0 2px 0 var(--goud4),0 3px 5px rgba(0,0,0,.35) !important;transition:transform .05s, box-shadow .05s}
+.dawtransport button:active, .dawknoppen button:active, .notenbalk button:active, .swtplaat button.mini:active, .daw .mini:active{transform:translateY(2px);box-shadow:0 0 0 var(--goud4),0 1px 2px rgba(0,0,0,.35) !important}
+.dawtransport button.aan, .swtplaat button.mini.aan, .daw .mini.aan{background:linear-gradient(180deg,#ffe9a8,#f2b73c 60%,#c98a1a) padding-box, linear-gradient(180deg,var(--goud1),var(--goud4)) border-box !important}
+
+/* ---------- mengpaneel: vu-meters met lampjes ---------- */
+.dawmeter{background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 6px),linear-gradient(0deg,#2e7d32 0%,#7cb342 55%,#fbc02d 75%,#ff7043 88%,#d32f2f 100%) !important;border:1px solid var(--goud4) !important;box-shadow:0 0 0 2px var(--goud2)}
+.dawstrip{background:var(--zonstraal) padding-box, linear-gradient(#fffaf0,#f3e8cf) padding-box, linear-gradient(160deg,var(--goud1),var(--goud3),var(--goud1)) border-box !important}
+
+/* ---------- plugin-kasten: art deco hoeken van goud ---------- */
+.swtplaat{position:relative}
+.swtplaat::before, .swtplaat::after{content:"";position:absolute;width:46px;height:46px;pointer-events:none;z-index:2;
+  background:conic-gradient(from 180deg at 0 0, transparent 0deg 90deg, transparent 90deg),
+             repeating-linear-gradient(45deg,transparent 0 5px,var(--goud2) 5px 6px);
+  -webkit-mask:linear-gradient(135deg,#000 50%,transparent 50%);mask:linear-gradient(135deg,#000 50%,transparent 50%);opacity:.55}
+.swtplaat::before{top:6px;left:6px}
+.swtplaat::after{bottom:6px;right:6px;transform:rotate(180deg)}
+
+/* ---------- de modules: een gouden lijn rondom met een zonnetje in de kop ---------- */
+.swtmod .ckop{background:var(--zonstraal), linear-gradient(180deg,#3a2f22,#251d14) !important;color:var(--goud1) !important}
+.swtmod .ckop b, .swtmod .ckop span{color:var(--goud1) !important}
+
+/* ---------- pluginpagina en beginpagina ---------- */
+.kaart{border:2px solid transparent;background:linear-gradient(#fffaf0,#f6ecd5) padding-box, linear-gradient(135deg,var(--goud1),var(--goud3),var(--goud1),var(--goud4)) border-box}
+h1{background:linear-gradient(180deg,var(--goud1),var(--goud2) 45%,var(--goud3) 55%,var(--goud2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+
+/* ---------- discobol: diamanten fonkelen zacht als er muziek speelt ---------- */
+@keyframes swtFonkel{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) drop-shadow(0 0 6px #fff3c4)}}
+body.speelt .dawtransport, body.speelt .keytarlijf{animation:swtFonkel 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.speelt .dawtransport, body.speelt .keytarlijf{animation:none}}

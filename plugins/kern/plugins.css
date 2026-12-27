@@ -1,0 +1,363 @@
+/* Plugins van Sisters with Transistors: Midi, Stemkast, Leerpad, Theremin, Tekenmachine.
+   Bouwt voort op de kast, plaat en modules van de studio (synthmodal, cmod). */
+
+.swtkast{width:min(1180px,100%)}
+.swtrooster{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1150px){.mkpaneel{grid-template-columns:170px 1fr;grid-template-areas:"links vijf" "wielen select" "prog prog"}}
+@media (max-width:760px){ .swtrooster{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){ .swtrooster{grid-template-columns:1fr} }
+.swtmod .ckop{cursor:default;position:relative}
+.swtmod .ckop .klap{margin-left:auto;font-style:normal;cursor:pointer;color:#5a4a2c;font-size:13px;padding:0 4px;user-select:none}
+.swtmod.dicht .cinhoud{display:none}
+.swtmod.dicht .ckop .klap{transform:rotate(-90deg)}
+.swtmod.demo-aan,.cmod.demo-aan{box-shadow:0 0 0 3px #e0553a, 0 3px 12px rgba(0,0,0,.4)}
+.swtmod .wijs{outline:3px solid #e0553a;outline-offset:3px;border-radius:10px}
+.stemspeel .wijs{outline:3px solid #e0553a;outline-offset:3px;border-radius:50%}
+
+.swtstatus{margin:2px 0 6px;font:13px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;color:#1d1a15}
+.swtstatus.fout{color:#9b2226}
+.swtstatus.goed{color:#1f5f3b}
+.swtklein{font:12px/1.4 "Segoe UI",Helvetica,Arial,sans-serif;color:#2a2620}
+.swtklein.fout{color:#9b2226}
+.swtlamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#b9b2a3;border:1px solid #6d6556;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.swtlamp.aan{background:#3aa66b}
+.swtlamp.flits{background:#ffd27a;box-shadow:0 0 8px #ffd27a}
+.swtgetal{width:4.5em;font:13px "Segoe UI",Helvetica,Arial,sans-serif;padding:3px 5px;border:1px solid #8d867d;border-radius:5px;background:#fff;color:#111}
+.swtmod select{font:12px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:5px;padding:2px 4px;max-width:100%}
+
+/* het klavier, gedeeld door Midi en de Stemkast */
+.swtklavier{position:relative;display:flex;height:112px;user-select:none;touch-action:none;border:1px solid #3b2a1e;border-radius:6px;background:#1d1a15;padding:4px 4px 0;overflow-x:auto}
+.swttoets{position:relative;flex:0 0 26px;height:104px;background:linear-gradient(#fffdf6,#efe7d5);border:1px solid #6d6556;border-radius:0 0 4px 4px;margin-right:1px;cursor:pointer}
+.swttoets.zwart{flex:0 0 18px;height:64px;margin:0 -9px;z-index:2;background:linear-gradient(#3a3631,#151310);border-color:#000}
+.swttoets span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:10px "Segoe UI",Helvetica,Arial,sans-serif;color:#5a4a2c}
+.swttoets.in,.swttoets.arp{background:linear-gradient(#ffe2a8,#e9b85a)}
+.swttoets.zwart.in,.swttoets.zwart.arp{background:linear-gradient(#c58a2a,#8a5b14)}
+.swtrol{width:100%;height:110px;border:1px solid #8d867d;border-radius:6px;display:block;margin:4px 0}
+.swtlog{height:150px;overflow:auto;font:12px/1.45 Consolas,"Courier New",monospace;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:6px;padding:4px 8px;white-space:pre}
+#tvakSolo .pluginknop{white-space:nowrap}
+
+/* de Stemkast */
+.stemplaat .stemboven{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px 18px;align-items:center;padding:6px 16px 4px}
+.stemscherm{grid-row:span 2;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 10px;align-items:baseline;
+  background:#0f1a14;border:2px solid #3b2a1e;border-radius:8px;padding:10px 14px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);min-height:64px}
+.stemscherm .nr{font:700 28px/1 Consolas,"Courier New",monospace;color:#7dffb0;text-shadow:0 0 8px rgba(77,255,154,.6)}
+.stemscherm .naam{font:600 17px/1.2 "Segoe UI",Helvetica,Arial,sans-serif;color:#d8ffe8}
+.stemscherm .wat{grid-column:1/-1;font:13px Consolas,"Courier New",monospace;color:#9fe0b5;min-height:1.2em}
+.stemklanken{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stemklanken select{font:13px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;padding:3px 6px;border-radius:5px;border:1px solid #8d867d;background:#fffdf7;min-width:220px}
+.stemspeel{display:flex;gap:6px;align-items:flex-start;justify-content:flex-end}
+.stemspeel .knop.stemgroot{width:78px}
+.stemspeel .knop.stemgroot svg{width:62px;height:62px}
+.stemboven2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 16px 8px}
+.stemboven2 .leerknop{margin-left:auto;font-weight:700}
+.stemrooster{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){ .stemrooster{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:820px){ .stemrooster{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .stemrooster{grid-template-columns:1fr} .stemplaat .stemboven{grid-template-columns:1fr} .stemspeel{justify-content:flex-start;flex-wrap:wrap} }
+.stemuitleg{margin:0 0 6px;font:12.5px/1.45 Georgia,"Times New Roman",serif;color:#1d1a15}
+.stemuitleg a{color:#8a3814}
+.stemkeuze{display:inline-flex;flex-direction:column;gap:2px;margin-right:4px}
+.stemkeuze span{font:700 9px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5a4a2c}
+.arpstappen{display:flex;gap:3px;flex-wrap:wrap}
+.arpstappen .mini{min-width:24px}
+.stemklavierblok{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 16px}
+.stemkijk{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.stemkijk canvas{width:360px;height:74px;border-radius:6px;border:1px solid #3b2a1e}
+@media (max-width:820px){ .stemklavierblok{grid-template-columns:1fr} .stemkijk canvas{width:100%} }
+
+/* het Leerpad: een paneel rechts, de Stemkast schuift opzij */
+.leerpaneel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:80;overflow:auto;
+  background:#fbf6ea;border-left:1px solid #8d867d;box-shadow:-6px 0 18px rgba(0,0,0,.25);padding:14px 16px 20px;color:#111;font:14px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}
+body.metleerpad .synthmodal{right:min(400px,100vw)}
+@media (max-width:820px){ body.metleerpad .synthmodal{right:0;bottom:46vh} .leerpaneel{top:auto;height:46vh;width:100vw;border-left:0;border-top:1px solid #8d867d} }
+.leerpaneel .lkop{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #c9bfa8;padding-bottom:8px;margin-bottom:8px}
+.leerpaneel .lnaam{font-family:var(--script,cursive);font-size:22px;color:#3b2a1e}
+.leerpaneel .lsub{font-size:12px;color:#3b3427}
+.leerpaneel .lsluit{margin-left:auto}
+.leerpaneel .llijst{border:1px solid #c9bfa8;border-radius:8px;padding:4px 10px;margin-bottom:10px;background:#fff}
+.leerpaneel .llijst summary{cursor:pointer;font-weight:600}
+.leerpaneel ol{margin:6px 0 4px;padding-left:22px}
+.leerpaneel .llink{background:none;border:0;padding:2px 0;font:13px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;cursor:pointer;text-align:left;text-transform:none;letter-spacing:0}
+.leerpaneel .llink.nu{font-weight:700}
+.leerpaneel .llink.klaar::after{content:"  \2713";color:#1f5f3b}
+.leerpaneel .lteller{font-size:12px;color:#3b3427}
+.leerpaneel h3{margin:4px 0 10px;font:600 19px/1.3 "Segoe UI",Helvetica,Arial,sans-serif;color:#111;text-transform:none;letter-spacing:0}
+.leerpaneel .lvak{border:1px solid #c9bfa8;border-radius:8px;padding:8px 12px;margin-bottom:10px;background:#fff}
+.leerpaneel .lvak b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5a4a2c;margin-bottom:4px}
+.leerpaneel .lvak p{margin:0}
+.leerpaneel .lsynth{background:#fffaf0}
+.leerpaneel .lmidi{min-height:1.4em;font-size:13px;color:#3b3427;margin:0 0 10px}
+.leerpaneel .lmidi.goed{color:#1f5f3b;font-weight:600}
+.leerpaneel .lknoppen{display:flex;gap:8px;flex-wrap:wrap}
+.leerpaneel .lknoppen .mini{font-size:12px;padding:5px 10px}
+
+/* Theremin en Tekenmachine */
+.thereminveld{width:100%;height:300px;border-radius:8px;border:2px solid #3b2a1e;display:block;cursor:crosshair;touch-action:none}
+.tmstrook{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.tmstrook b{font:700 10px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5a4a2c}
+.tmstrook canvas{width:100%;border-radius:6px;border:2px solid #3b2a1e;display:block;cursor:crosshair;touch-action:none}
+@media (max-width:560px){ .tmstrook{grid-template-columns:1fr} }
+
+/* ---- goud en diamantjes, zoals de rest van de studio ---- */
+@keyframes swtfonkel{0%,100%{filter:brightness(1.05) drop-shadow(0 0 1px rgba(255,255,255,.6))}50%{filter:brightness(1.45) drop-shadow(0 0 5px rgba(255,255,255,.95))}}
+/* de naam van de plugin: gouden letters bezet met diamantjes */
+.swtplaat .plaatkop .model{font-size:28px !important;line-height:1.1;
+  background:url("../../fotos/diamant_klein.png") 0 0/14px 14px repeat, linear-gradient(#fffbe8,#f1d27a 40%,#d9a93a 65%,#fff1c2);
+  font-weight:700;letter-spacing:.03em;
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none !important;
+  filter:drop-shadow(0 1px 0 rgba(40,25,0,1)) drop-shadow(0 0 1px rgba(40,25,0,1)) drop-shadow(0 0 8px rgba(255,220,130,.6))}
+/* elk blok: een gouden zetting met een diamant voor het nummer, en een pavé-randje bovenop */
+.swtmod{position:relative}
+.swtmod::before{content:"";position:absolute;left:18px;right:18px;top:-5px;height:9px;border-radius:5px;pointer-events:none;
+  background:url("../../fotos/diamant_zetting.png") 0 0/9px 9px repeat-x;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));animation:swtfonkel 2.6s ease-in-out infinite}
+.swtmod:nth-child(3n+2)::before{animation-delay:.8s}
+.swtmod:nth-child(3n)::before{animation-delay:1.6s}
+.swtmod .ckop b::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;
+  background:url("../../fotos/diamant_zetting.png") center/100% 100% no-repeat;animation:swtfonkel 2.2s ease-in-out infinite}
+.swtmod .ckop b:empty::before{margin-right:0}
+/* het schermpje van de Stemkast: een gouden lijst met een diamant in elke hoek */
+.stemscherm{position:relative;border:4px solid transparent !important;background:linear-gradient(#0f1a14,#0f1a14) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box !important}
+.stemscherm::before,.stemscherm::after{content:"";position:absolute;width:14px;height:14px;top:-9px;background:url("../../fotos/diamant_zetting.png") center/100% 100% no-repeat;animation:swtfonkel 2.4s ease-in-out infinite}
+.stemscherm::before{left:-9px}
+.stemscherm::after{right:-9px;animation-delay:1.2s}
+/* de knoppen van de plugins in het vak Spelen: een diamantje ervoor */
+#tvakSolo .pluginknop::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:url("../../fotos/diamant_zetting.png") center/100% 100% no-repeat}
+/* het Leerpad: goud rondom, een pavé-band bovenaan en gouden letters */
+.leerpaneel{border:4px solid transparent;border-radius:0;background:linear-gradient(#fbf6ea,#fbf6ea) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box}
+.leerpaneel::before{content:"";display:block;height:10px;margin:-6px -6px 10px;background:url("../../fotos/diamant_zetting.png") 0 0/10px 10px repeat-x;animation:swtfonkel 2.8s ease-in-out infinite}
+.leerpaneel .lnaam{font-size:28px;font-weight:700;background:url("../../fotos/diamant_klein.png") 0 0/14px 14px repeat, linear-gradient(#d9a93a,#7a5a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(60,40,5,.5))}
+.leerpaneel .lvak{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#f1dfa3,#b8933f,#fff6d6,#a07a25) border-box}
+.leerpaneel .lsynth{background:linear-gradient(#fffaf0,#fffaf0) padding-box, linear-gradient(135deg,#f1dfa3,#b8933f,#fff6d6,#a07a25) border-box}
+/* klavier, theremin en tekenstroken: gouden lijst */
+.swtklavier,.thereminveld,.tmstrook canvas,.swtrol,.stemkijk canvas{border:3px solid transparent !important;background-clip:padding-box;box-shadow:0 0 0 1px rgba(60,40,5,.5), inset 0 0 0 1px rgba(255,255,255,.08)}
+.swtklavier{background:linear-gradient(#1d1a15,#1d1a15) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box !important}
+.thereminveld,.tmstrook canvas,.stemkijk canvas{border-image:linear-gradient(135deg,#fff6d6,#d2ab45 30%,#8c6a1a 50%,#e6cf8a 70%,#fff2c9) 1 !important;border-radius:0 !important}
+
+/* de Spijker-sequencer */
+.spijkerrooster{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:6px 16px}
+@media (max-width:800px){ .spijkerrooster{grid-template-columns:1fr} }
+.spijkerlinks,.spijkerrechts{border:3px solid transparent;border-radius:10px;padding:8px;background:linear-gradient(#fbf6ea,#f3ead6) padding-box, linear-gradient(135deg,#f1dfa3,#b8933f,#fff6d6,#a07a25) border-box;color:#111}
+.spijkerkop{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#3b2a1e;margin-bottom:6px}
+.spijkergroep{display:flex;align-items:center;gap:6px;padding:5px 6px;margin:3px 0;border:1px solid #d9cfb8;border-radius:6px;background:#fff;cursor:pointer}
+.spijkergroep::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gk);border:1px solid rgba(0,0,0,.3);flex:0 0 auto}
+.spijkergroep span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spijkergroep.gekozen{border-color:#b8933f;background:#fff3cf}
+.spijkerlinks>.mini{width:100%;margin-top:6px}
+.spijkerbalk{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.spijkerbalk select,.spijkerveld input{font:12px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:5px;padding:2px 4px}
+.spijkerveld{display:flex;align-items:center;gap:4px}
+.spijkerveld span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a4a2c}
+.spijkerveld input{width:7em}
+.spijkervakken{display:flex;gap:3px}
+.spijkervakken .mini{min-width:26px}
+.spijkervakken .mini.vol:not(.aan){border-color:#b8933f;background:#fff3cf}
+.spijkernaar{margin-left:auto;font-weight:700}
+.spijkerraster{overflow-x:auto}
+.spijkerrij{display:flex;align-items:center;gap:6px;margin:3px 0}
+.spijkernaam{flex:0 0 130px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#111}
+.spijkercellen{display:grid;grid-template-columns:repeat(var(--n),minmax(18px,1fr));gap:2px;flex:1;min-width:calc(var(--n) * 20px)}
+.spijkertellen i{font-style:normal;text-align:center;font-size:10px;color:#5a4a2c}
+.spijkertellen i.zwaar{color:#8a3814;font-weight:700}
+.spijkercel{height:24px;border-radius:4px;border:1px solid #c9bfa8;background:#fffdf7;cursor:pointer;padding:0}
+.spijkercel.tel{border-color:#9d8d6a}
+.spijkercel.zwaar{border-color:#b8933f;box-shadow:inset 0 0 0 1px #f1d27a}
+.spijkercel.w1{background:linear-gradient(#f1d27a,#b8933f);border-color:#6b4f14}
+.spijkercel.w2{background:repeating-linear-gradient(45deg,#f1d27a 0 4px,#fffdf7 4px 8px);border-color:#b8933f}
+.spijkercel.nu{outline:2px solid #c8412d;outline-offset:-1px}
+.spijkerleeg{color:#111;font-size:13px}
+
+/* de Keytar: een klavier op een gitaarlichaam, met een hals vol expressie */
+.keytarbalk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 16px}
+.keytarbalk select{font:12px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#fffdf7;border:1px solid #8d867d;border-radius:5px;padding:2px 4px}
+.keytaroct{font:700 14px Consolas,monospace;color:#f6d77e;min-width:2ch;text-align:center}
+.keytaruitleg{color:#f4ecd8 !important;margin-left:6px}
+.keytar{display:flex;align-items:center;margin:10px 16px 6px;padding:0 6px 0 22px;min-height:230px;box-sizing:border-box;max-width:100%}
+.keytarhals{position:relative;flex:0 0 30%;height:92px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 16px 10px 40px;
+  border-radius:46px 10px 10px 46px;border:3px solid transparent;background:linear-gradient(#2b2620,#1d1a15) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box;box-shadow:0 4px 10px rgba(0,0,0,.4);margin-right:-6px;z-index:2}
+.keytarkop{position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:50%;border:3px solid transparent;
+  background:url("../../fotos/diamant_zetting.png") center/26px 26px no-repeat, linear-gradient(#2b2620,#1d1a15) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box;display:flex;align-items:flex-end;justify-content:center}
+.keytarkop span{font:700 8px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#f6d77e;margin-bottom:6px}
+.keytarstrook{position:relative;height:26px;border-radius:13px;cursor:ew-resize;touch-action:none;border:1px solid #6b4f14;background:linear-gradient(90deg,#3a3127,#5a4a2c 50%,#3a3127)}
+.keytarstrook span{position:absolute;right:10px;top:4px;font:600 10px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d8cfb8;pointer-events:none}
+.keytarstrook i{position:absolute;top:2px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#e2c46e 40%,#a07a25 78%,#e6cf8a);box-shadow:0 0 6px rgba(255,214,140,.7);pointer-events:none;transition:left .15s}
+.keytarstrook.aan i{transition:none;box-shadow:0 0 12px rgba(255,230,170,1)}
+.keytarstrook.buig::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:rgba(255,230,180,.4)}
+.keytarlijf{flex:1;min-width:0;position:relative;padding:22px 22px 22px 26px;border-radius:24px 90px 110px 30px;border:4px solid transparent;
+  background:url("../../fotos/diamant_klein.png") 0 0/16px 16px repeat, linear-gradient(135deg,#f6d77e,#d9a93a 40%,#a07a25 70%,#f1d27a) padding-box, var(--knopring,linear-gradient(#fff6d6,#a07a25)) border-box;
+  box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.6)}
+.keytarlijf::after{content:"";position:absolute;right:38px;top:50%;width:46px;height:46px;transform:translateY(-50%);background:url("../../fotos/diamant.png") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));animation:swtfonkel 2.4s ease-in-out infinite}
+.keytarklavier{margin-right:62px;height:150px;overflow-x:auto}
+.keytarklavier .swttoets{height:142px;flex:1 0 20px}
+.keytarklavier .swttoets.zwart{height:90px;flex:0 0 14px;margin:0 -7px}
+@media (max-width:860px){ .keytar{flex-direction:column;align-items:stretch} .keytarhals{flex-basis:auto;margin:0 0 8px;border-radius:12px} .keytarkop{display:none} .keytarklavier{margin-right:0} .keytarlijf::after{display:none} }
+
+/* ---------- Stemkast: de indeling zoals op je microKORG ---------- */
+.mkkaart{margin:6px 0 12px;padding:10px 12px;border-radius:12px;border:2px solid transparent;background:linear-gradient(#fffaf0,#f1e5c8) padding-box,linear-gradient(135deg,#fff3c4,#a87a1e,#fff3c4,#5c400c) border-box;color:#111}
+.mkkop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mkkop b{font:400 20px "Limelight",Georgia,serif;color:#111}
+.mkkop span{flex:1;font-size:13px;color:#222;min-width:240px}
+.mkkaart.dicht .mkpaneel,.mkkaart.dicht .mkhint{display:none}
+.mkpaneel{display:grid;grid-template-columns:170px 270px minmax(400px,1fr) 240px;grid-template-areas:"links select vijf prog" "wielen select vijf prog";gap:10px;margin-top:8px}
+.mkvak{border:1px solid #a87a1e;border-radius:9px;padding:6px 8px 8px;background:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
+.mkvaktitel{flex:0 0 100%;font:700 10px "Josefin Sans",Helvetica,Arial,sans-serif;letter-spacing:.18em;color:#111}
+.mklinks{grid-area:links}.mkselect{grid-area:select}.mkvijf{grid-area:vijf;justify-content:space-around;flex-wrap:nowrap;align-content:flex-start;align-items:flex-start}.mkvijf .mkvaktitel{display:none}.mkvijf::before{content:"KNOP 1 TOT 5";position:absolute;font:700 10px "Josefin Sans",Arial,sans-serif;letter-spacing:.18em;color:#111;left:8px;top:6px}.mkvijf{position:relative;padding-top:20px}.mkprog{grid-area:prog}.mkprog .mkrij{flex:0 0 100%}.mkwielen{grid-area:wielen}
+.mkknop{position:relative;width:74px;display:flex;flex-direction:column;align-items:center;cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+.mkknop::before{content:"";width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#e8c15a 45%,#8a6418 90%);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 -2px 3px rgba(0,0,0,.3)}
+.mkknop i{position:absolute;top:4px;left:35px;width:4px;height:18px;border-radius:2px;background:#111;transform-origin:2px 18px}
+.mkknop b{font:700 11px "Segoe UI",Helvetica,Arial,sans-serif;color:#111;margin-top:3px;text-align:center}
+.mkknop span{font:11px Consolas,"Courier New",monospace;color:#111}
+.mkknop em{position:absolute;top:-2px;right:2px;font:700 10px "Josefin Sans",Arial,sans-serif;font-style:normal;color:#5c400c}
+.mkknop.leeg{opacity:.35;cursor:default}
+.mkknop:focus-visible::before{box-shadow:0 0 0 3px #111}
+.mkdraai{display:flex;flex-direction:column;align-items:center;width:100%}
+.mkschijf{position:relative;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#d9c79c 60%,#8a6418);box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.mkschijf i{position:absolute;left:26px;top:4px;width:4px;height:24px;background:#111;border-radius:2px;transform-origin:2px 24px}
+.mkschijf.uit{opacity:.45}
+.mkposities{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:6px}
+.mkpos{font:700 10px "Segoe UI",Helvetica,Arial,sans-serif;padding:2px 5px;border-radius:4px;border:1px solid #8a6418;background:#fffdf7;color:#111;cursor:pointer}
+.mkpos.aan{background:#111;color:#ffe9a8;border-color:#111}
+.mkdraainaam{font:700 10px "Josefin Sans",Arial,sans-serif;letter-spacing:.14em;margin-top:4px;color:#111}
+.mkrij{display:flex;flex-wrap:wrap;gap:4px}
+.mkdruk{color:#111 !important;text-shadow:none !important;font:700 11px "Segoe UI",Helvetica,Arial,sans-serif;padding:4px 8px;border-radius:5px;border:2px solid transparent;background:linear-gradient(180deg,#fffaf0,#e9dcbc) padding-box,linear-gradient(180deg,#fff3c4,#a87a1e) border-box;color:#111;cursor:pointer;box-shadow:0 2px 0 #5c400c}
+.mkdruk:active{transform:translateY(2px);box-shadow:none}
+.mkdruk.aan{background:linear-gradient(180deg,#ffe9a8,#f2b73c) padding-box,linear-gradient(180deg,#fff3c4,#5c400c) border-box}
+.mknummers .mkdruk{width:24px;padding:4px 0}
+.mkwiel{position:relative;width:34px;height:96px;border-radius:8px;background:repeating-linear-gradient(0deg,#2b2620 0 3px,#3a3226 3px 6px);border:2px solid #a87a1e;cursor:ns-resize;touch-action:none}
+.mkwiel i{position:absolute;left:3px;right:3px;height:12px;border-radius:3px;background:linear-gradient(#fff3c4,#a87a1e)}
+.mkwiel span{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font:700 9px "Josefin Sans",Arial,sans-serif;letter-spacing:.1em;color:#111}
+.mkwielen{padding-bottom:22px}
+.mkhint{margin-top:8px;font-size:13px;color:#111;min-height:36px}
+.mkhint b{font-weight:700}
+@media (max-width:1150px){.mkpaneel{grid-template-columns:170px 1fr;grid-template-areas:"links vijf" "wielen select" "prog prog"}}
+@media (max-width:760px){.mkpaneel{grid-template-columns:1fr;grid-template-areas:"links" "wielen" "select" "vijf" "prog"}.mkdraai{width:auto}}
+
+/* Spijker-sequencer, november 2026: drumcomputer met drie stappen */
+.spwegwijzer{display:flex;gap:8px;list-style:none;margin:4px 16px 10px;padding:0}
+.spwegwijzer li{flex:1;padding:8px 12px;border-radius:999px;border:1px solid #a87a1e;background:#fffdf7;color:#111;font:600 14px "Segoe UI",Arial,sans-serif}
+.spwegwijzer li b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#e9dfc6;color:#111}
+.spwegwijzer li.nu{background:linear-gradient(#fff3c4,#f2d27a);box-shadow:inset 0 0 0 1px #5c400c}
+.spwegwijzer li.nu b{background:#111;color:#fff3c4}
+.spwegwijzer li.klaar b{background:#5a8a3a;color:#fff}
+.spbedien{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 16px 10px;padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid #a87a1e;color:#111}
+.spveld{display:inline-flex;align-items:center;gap:6px;font:13px "Segoe UI",Arial,sans-serif;color:#111}
+.spveld > span{font:700 11px "Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#111}
+.spveld input[type=number]{width:4.5em}
+.spveld input,.spveld select,.sponder select{font:13px "Segoe UI",Arial,sans-serif;color:#111;background:#fff;border:1px solid #8d867d;border-radius:5px;padding:3px 5px}
+.spbedien .spspeel{font-size:14px !important;padding:6px 16px !important;font-weight:700}
+.spbedien .spspeel.aan{background:linear-gradient(#ffd9cf,#e2735a) !important;color:#111 !important}
+.spbedien .spijkernaar{margin-left:auto;font-size:13px !important;padding:6px 14px !important}
+.spraster{margin:0 16px;padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid #a87a1e}
+.spraster .spijkernaam{flex:0 0 140px}
+.spnaam{text-align:left;font:600 13px "Segoe UI",Arial,sans-serif;color:#111;background:#fff;border:1px solid #c9bfa8;border-radius:6px;padding:5px 8px;cursor:pointer}
+.spnaam:hover{background:#fff3c4}
+.spraster .spijkercel{height:34px;border-radius:6px}
+.spraster .spijkercel.kw0,.spraster .spijkercel.kw2{background:#fffdf7}
+.spraster .spijkercel.kw1,.spraster .spijkercel.kw3{background:#f1e9d6}
+.spraster .spijkercel.w1{background:linear-gradient(#ffd27a,#c8922a) !important;border-color:#5c400c}
+.spraster .spijkercel.w2{background:repeating-linear-gradient(45deg,#ffd27a 0 5px,#fffdf7 5px 10px) !important;border-color:#a87a1e}
+.spraster .spijkercel.nu{outline:3px solid #c8412d;outline-offset:-2px}
+.spraster .spijkertellen i{font-size:12px;color:#111}
+.spweg{flex:0 0 30px}
+.spleeg{text-align:center;padding:24px;color:#111;font:15px "Segoe UI",Arial,sans-serif}
+.spleeg .spgroot{font-size:16px !important;padding:10px 22px !important;font-weight:700;margin:6px 0}
+.sponder{margin:10px 16px 0;padding:8px 12px;border-radius:10px;background:#fffaf0;border:1px solid #a87a1e;color:#111}
+.spmeer summary{cursor:pointer;font:600 13px "Segoe UI",Arial,sans-serif;color:#111}
+.spmeer .spijkerbalk{margin-top:6px}
+.spuitleg{margin:10px 16px 6px !important}
+
+/* ---- het pluginmenu in het vak Spelen: één knop, alle plugins in groepen ---- */
+#tvakSolo.metmenu > button, #tvakSolo.metmenu > .pluginknop { display: none }
+.swmenu { position: relative; display: inline-block }
+.swmenu > summary { list-style: none; cursor: pointer; font: inherit; padding: 6px 14px; border: 1px solid var(--rand, #bbb); border-radius: 7px; background: linear-gradient(180deg, #fff8e6, #e9d9b3); color: #3b2a1e; font-weight: 600; letter-spacing: .04em; box-shadow: 0 1px 2px rgba(0,0,0,.25) }
+.swmenu > summary::-webkit-details-marker { display: none }
+.swmenu[open] > summary { background: linear-gradient(180deg, #e9d9b3, #d8c494) }
+.swmenulijst { position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; width: 440px; max-height: 75vh; overflow: auto; background: #fffdf7; color: #2b2118; border: 1px solid #b89b5e; border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.35); padding: 4px 0 6px; display: grid; grid-template-columns: 1fr 1fr }
+.swmenukolom { padding: 4px 0 }
+.swmenukolom + .swmenukolom:not(.breed) { border-left: 1px solid #ecdfc2 }
+.swmenukolom.breed { grid-column: 1 / -1; border-top: 1px solid #ecdfc2; display: flex; align-items: center; gap: 4px; padding: 4px 0 0 }
+.swmenukolom.breed .swmenugroep { padding-top: 4px }
+.swmenukolom.breed .swmenuitem { width: auto; display: inline-block; border: 1px solid #d8c494; border-radius: 6px; padding: 4px 12px; margin: 0 6px }
+.swmenugroep { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8a3814; padding: 6px 14px 3px }
+.swmenugroep small { letter-spacing: 0; text-transform: none; color: #7a6744; font-size: 10px; margin-left: 4px }
+.swmenuitem { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 6px 16px; border: 0; background: none; color: inherit; cursor: pointer }
+.swmenuitem:hover { background: #f1e6c8 }
+/* ---- vormers ---- */
+.vormrooster { grid-template-columns: 250px 1fr; align-items: start }
+.vormrooster > .cmod:nth-child(1) { grid-column: 1 / -1 }
+.vormrooster > .cmod:nth-child(2) { grid-row: 2 / span 2 }
+.vormrooster > .cmod:nth-child(3), .vormrooster > .cmod:nth-child(4) { grid-column: 2 }
+.vormlijst { display: flex; flex-direction: column; gap: 3px }
+.vormrij { display: flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 4px }
+.vormrij.gekozen { background: rgba(232,181,74,.18); outline: 1px solid rgba(232,181,74,.6) }
+.vormschakel { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #8a7a5a; background: #2a2217; color: #9a8a6a; font-size: 14px; cursor: pointer }
+.vormschakel.aan { background: #e8b54a; color: #2a2217; border-color: #e8b54a; box-shadow: 0 0 8px rgba(232,181,74,.6) }
+.vormnaam { flex: 1; text-align: left; background: none; border: 0; color: #2b2118; font: inherit; cursor: pointer; padding: 2px 4px; display: flex; flex-direction: column; line-height: 1.15 }
+.vormnaam b { font-size: 14px; text-transform: none; letter-spacing: 0; color: #2b2118 }
+.vormnaam small { font-size: 10px; color: #7a6744; text-transform: none; letter-spacing: 0 }
+.vormrij.aan .vormnaam b { color: #8a3814 }
+.vormkop { color: #2b2118 }
+.vormkop b { font-size: 15px; text-transform: none }
+.vormkop .swtklein { color: #5a4a30 }
+.vormkop { margin: 0 0 6px }
+.vormcanvas { width: 100%; height: 170px; display: block; border-radius: 8px; border: 1px solid #5a4a30; cursor: crosshair; touch-action: none }
+.vormknoppen { display: flex; flex-direction: column; gap: 4px }
+
+/* ---- orkest ---- */
+.orkrooster { grid-template-columns: 300px 1fr; align-items: start }
+.orkrooster > .cmod:nth-child(1) { grid-row: 1 / span 3 }
+.orkrooster > .cmod:nth-child(2), .orkrooster > .cmod:nth-child(3), .orkrooster > .cmod:nth-child(4) { grid-column: 2 }
+.orklijst { display: flex; flex-wrap: wrap; gap: 4px; max-height: 520px; overflow: auto; padding-right: 4px }
+.orkgroep { flex-basis: 100%; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8a3814; margin: 8px 0 2px }
+.orkgroep:first-child { margin-top: 0 }
+.orkknop { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 14px; border: 1px solid #c9b07a; background: linear-gradient(180deg, #fff8e6, #ecdcb4); color: #2b2118; cursor: pointer }
+.orkknop:hover { background: linear-gradient(180deg, #fffbf0, #f1e4c2) }
+.orkknop.aan { background: linear-gradient(180deg, #e8b54a, #c9962e); border-color: #a87a1e; color: #1d150c; font-weight: 600; box-shadow: 0 0 8px rgba(232,181,74,.55) }
+.orkklavier { height: 120px }
+
+/* ---- baslijn ---- */
+.basrooster { grid-template-columns: 1fr 1fr 1fr; align-items: start }
+.basrooster > .cmod.breed { grid-column: 1 / -1 }
+.bascanvas { height: 150px; cursor: default }
+
+/* ---- ingang ---- */
+.ingrooster { grid-template-columns: 1fr 1fr 1fr; align-items: start }
+.ingrooster > .cmod.breed { grid-column: 1 / -1 }
+.ingmeter { flex: 1; min-width: 120px; height: 12px; background: #17120c; border: 1px solid #5a4a30; border-radius: 3px; overflow: hidden }
+.ingmeter .li-meter-fill { height: 100%; width: 0; background: linear-gradient(90deg, #4aff6a, #e8b54a 75%, #ff4a5a 95%); transition: width 40ms }
+.stemcanvas { height: 130px; cursor: default }
+.inglampen { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 6px 0 }
+.inglampen span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2b2118 }
+.inglamp { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #5a4a30; border: 1px solid #2b2118 }
+.inglamp.aan { background: #4aff6a; box-shadow: 0 0 8px rgba(74,255,106,.7) }
+.inglamp.half { background: #e8b54a }
+
+/* ---- pads in de sequencer ---- */
+.sppads { margin: 10px 0 0 }
+.sppads .spkop { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8a3814; margin: 0 0 4px; display: flex; align-items: center; gap: 10px }
+
+.vormschakel { width: auto; min-width: 44px; height: 24px; border-radius: 12px; font: 700 10px "Segoe UI", Arial, sans-serif; letter-spacing: .08em; padding: 0 8px }
+.vormschakel.aan { font-size: 10px }
+.vormgroot { font: 700 13px "Segoe UI", Arial, sans-serif; padding: 6px 14px; border-radius: 8px; border: 1px solid #8a7a5a; background: #2a2217; color: #e8d9b3; cursor: pointer }
+.vormgroot.aan { background: linear-gradient(#f6d27a, #c9962e); color: #1d150c; border-color: #a87a1e; box-shadow: 0 0 10px rgba(232,181,74,.6) }
+.vormdoel { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px }
+.vormspoor { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2b2118; cursor: pointer }
+.vormspoor i { display: inline-block; width: 10px; height: 10px; border-radius: 50% }
+
+/* Live Performer */
+.lprooster { grid-template-columns: 1fr 1fr; align-items: start }
+.lpbalk { position: relative; height: 10px; margin: 8px 0 2px; border-radius: 5px; background: #2a2217; border: 1px solid #8a7a5a; overflow: hidden }
+.lpbalk i { position: absolute; top: 0; bottom: 0; width: 3px; background: #e8b54a; box-shadow: 0 0 6px rgba(232,181,74,.8) }
+.lpbalk.opname { background: #5a1d14; border-color: #c8412d }
+.lplagen { display: flex; flex-direction: column; gap: 6px }
+.lplaag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 8px; border-radius: 8px; background: #fffdf7; border: 1px solid #d9c79c; border-left: 6px solid var(--lk, #999) }
+.lplaag > b { min-width: 110px; font: 700 13px "Segoe UI", Arial, sans-serif; color: #2b2118; outline: 0 }
+.lpfx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; flex: 1 }
+.lpfxvak { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 6px; background: #f3ecd8; border: 1px solid #e3d3a8 }
+.lpfxvak > b { font-size: 11px; margin-right: 4px }
+.lpstemmen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px }
+.lpstem { padding: 6px 8px; border-radius: 8px; background: #fffdf7; border: 1px solid #d9c79c }
+.lpstemkop { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.lpstemkop select { max-width: 150px }
+.lpstemknoppen { display: flex; flex-wrap: wrap; gap: 0 6px }
+.mini.groot { font-size: 13px; padding: 6px 14px }
+@media (max-width: 900px) { .lprooster { grid-template-columns: 1fr } .lpstemmen { grid-template-columns: 1fr } }
