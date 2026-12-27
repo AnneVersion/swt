@@ -1,0 +1,15 @@
+{
+ "id": "tekenmachine",
+ "naam": "Tekenmachine",
+ "soort": "instrument",
+ "uitleg": "Muziek tekenen op stroken: toonhoogte, volume, klankkleur",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-01",
+ "naar": "Daphne Oram"
+}
