@@ -1,0 +1,16 @@
+{
+ "id": "kringen",
+ "naam": "Kringen",
+ "soort": "instrument",
+ "uitleg": "Drie circuits die zichzelf laten trillen en elkaar storen",
+ "naar": "Bebe Barron",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "motor": "SWT.maakKringenMotor",
+ "versie": "1.0.0",
+ "datum": "2026-11-01"
+}
