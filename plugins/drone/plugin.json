@@ -1,0 +1,16 @@
+{
+ "id": "drone",
+ "naam": "Drone",
+ "soort": "instrument",
+ "uitleg": "Tonen die net naast elkaar liggen en heel langzaam bewegen",
+ "naar": "Éliane Radigue",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "motor": "SWT.maakDroneMotor",
+ "versie": "1.0.0",
+ "datum": "2026-11-01"
+}
