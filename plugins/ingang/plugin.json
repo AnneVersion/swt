@@ -1,0 +1,15 @@
+{
+ "id": "ingang",
+ "naam": "Ingang",
+ "soort": "gereedschap",
+ "uitleg": "Gitaar, synth (microKORG) of microfoon de studio in via de geluidskaart: Verbind alles, versterker, effecten, stemapparaat, opnemen naar pad",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-11",
+ "naar": "de MiniFuse 4 van Anne"
+}
