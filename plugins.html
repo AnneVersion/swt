@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins, Sisters with Transistors</title>
+<link rel="stylesheet" href="fonts/lettertypen.css">
+<link rel="stylesheet" href="pioniers/stijl.css">
+<style>
+/* paden vanaf de hoofdmap (in stijl.css staan ze vanaf de map pioniers) */
+main{background:var(--slijtage), var(--lakvlek), url("fotos/blik_room.jpg") padding-box, var(--groenmetaal) border-box;background-size:400px 300px, auto, 560px 900px, auto}
+.fotolaag i.synth{background-image:url("fotos/synth.svg")}
+.rooster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:26px 0}
+.kaart{display:flex;flex-direction:column;color:var(--inkt);padding:14px;border:3px solid transparent;border-radius:9px;
+       background:var(--lakvlek), linear-gradient(180deg,var(--room),var(--room2)) padding-box, var(--groenmetaal) border-box;
+       box-shadow:inset 0 1px 0 #fff, 0 0 0 1px rgba(40,30,0,.35), 0 3px 8px rgba(0,0,0,.25)}
+.kaart:hover{background:var(--lakvlek), linear-gradient(180deg,#fff,#efe8d6) padding-box, var(--groenmetaal) border-box}
+.kaart .jaren{display:block;font-family:var(--vijftig);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a3814;text-shadow:none;margin:0}
+.kaart strong{display:block;font-family:var(--script);font-weight:400;font-size:22px;line-height:1.15;margin:6px 0 8px;color:#3b2a1e;text-transform:none;letter-spacing:.02em}
+.kaart .zin{display:block;font-size:14px;line-height:1.45}
+.kaart .kaartlink{display:block;text-decoration:none;color:inherit;flex:1}
+.kaart .kaartlink:hover{background:none}
+.kaart .site{display:block;margin-top:12px;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.06em;color:var(--rood);text-decoration:none}
+.kaart .site::before{content:"\2192  "}
+.kaart .site:hover{background:var(--geel);color:#fff}
+.intro p,.tagline{max-width:none}
+.fotolaag i.dame{inset:0;top:10vh;left:auto;right:7vw;width:min(52vw,760px);background:url("fotos/rockmore.jpg") center 30%/cover no-repeat;
+  filter:grayscale(1) contrast(.92) brightness(1.2) blur(1.5px);opacity:.5;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 52% 60% at 50% 45%, #000 30%, transparent 100%);mask-image:radial-gradient(ellipse 52% 60% at 50% 45%, #000 30%, transparent 100%)}
+.kaart{position:relative}
+.kaart::after{content:"";position:absolute;top:-7px;right:14px;width:16px;height:16px;background:url("fotos/diamant_zetting.png") center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.kop h1{background:url("fotos/diamant_klein.png") 0 0/9px 9px repeat, url("fotos/diamant_klein.png") 4.5px 4.5px/9px 9px repeat, linear-gradient(#fff6d6,#c9a03a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(90,60,10,.9))}
+</style>
+<link rel="stylesheet" href="plugins/kern/retro.css">
+</head>
+<body>
+
+<div class="fotolaag" aria-hidden="true"><i class="synth"></i><i class="dame"></i></div>
+
+<nav class="hoofdmenu">
+  <a href="index.html" class="merk" title="Naar de beginpagina: de pioniers van de elektronische muziek">Sisters with Transistors</a>
+  
+  <a href="studio.html" class="navStudio">Studio</a><a href="plugins.html" title="De uitvindingen van de pioniers als plugins">Plugins</a><a href="studio.html#gitaar" title="Elektrische gitaar met de muis">Gitaarsolo</a><a href="studio.html#woorden" title="Woorden uit spraak of zang halen">Woorden</a><a href="studio.html#ciani" title="Vereenvoudigde 200-serie, naar Suzanne Ciani">Ciani-kast</a><a href="studio.html#creatie" title="Stuur je creatie op">Stuur je creatie</a>
+</nav>
+
+<main>
+  <header class="kop">
+    <p class="jaren">De uitvindingen als plugins</p>
+    <h1>Plugins</h1>
+    <p class="tagline">Wat de pioniers bedachten, om zelf mee te spelen.</p>
+  </header>
+
+  <div class="intro">
+  <p class="leidend">Elke plugin draait in de <a href="studio.html">studio</a>. Je opent hem in het vak Spelen, of rechtstreeks met de knop hieronder. Alles werkt in je browser, er gaat niets het net op.</p>
+  <p>Per pionier staat hieronder ook wat er elders al bestaat. Dat is nagekeken op 1 november 2026. Waar iets niet zeker is, staat het er zo bij. Bestaat er al een officieel product van haar of haar nalatenschap, dan bouwen wij het niet na en verwijzen we ernaar.</p>
+  </div>
+
+  <h2>Onze plugins</h2>
+  <div class="rooster">
+    <div class="kaart"><a class="kaartlink" href="studio.html#ingang"><span class="jaren">Voor iedereen &middot; aansluiten</span><strong>Ingang</strong><span class="zin">Steek de geluidskaart in, klik op Verbind alles: gitaar (versterker, effecten, stemapparaat), microKORG (audio en midi) en OpenTheremin (usb-c) staan klaar. Opnemen naar een pad met de effecten erop.</span></a><a class="site" href="studio.html#ingang">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#midi"><span class="jaren">Voor iedereen &middot; midi</span><strong>Midi</strong><span class="zin">Speel de studio met je eigen keyboard of synth. Kies welk instrument speelt, neem op naar de pianorol van een pad of naar een midi-bestand, en stuur klankwissels terug naar je synth.</span></a><a class="site" href="studio.html#midi">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#stemkast"><span class="jaren">Voor iedereen &middot; synth en vocoder</span><strong>Stemkast</strong><span class="zin">Een synth met vier stemmen, een vocoder en een arpeggiator, met zestien eigen klanken. Met het Leerpad: dertien lessen die je stap voor stap door je eigen synth leiden, en via midi meekijken.</span></a><a class="site" href="studio.html#stemkast">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#theremin"><span class="jaren">Naar Clara Rockmore &middot; theremin</span><strong>Theremin</strong><span class="zin">Spelen zonder aanraking: de muis is je hand. Met een oefenstand om zuiver te leren spelen, zoals Rockmore met haar vaste vingerstanden.</span></a><a class="site" href="studio.html#theremin">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#tekenmachine"><span class="jaren">Naar Daphne Oram &middot; getekende klank</span><strong>Tekenmachine</strong><span class="zin">Teken toonhoogte, volume en klankkleur op drie stroken. Een lichtstreep schuift erlangs en speelt wat er staat.</span></a><a class="site" href="studio.html#tekenmachine">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#spijker"><span class="jaren">Vernoemd naar Anne Spijker &middot; sequencer</span><strong>Spijker-sequencer</strong><span class="zin">Ritmes per groep op een raster, acht patronen en een ketting, met sjablonen die uitleggen waarom een ritme zo klinkt. Met één klik op de tijdlijn.</span></a><a class="site" href="studio.html#spijker">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#kringen"><span class="jaren">Naar Bebe Barron &middot; circuits</span><strong>Kringen</strong><span class="zin">Drie circuits die zichzelf laten trillen en elkaar storen. Met een stoot raken ze even uit evenwicht.</span></a><a class="site" href="studio.html#kringen">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#drone"><span class="jaren">Naar &Eacute;liane Radigue &middot; drone</span><strong>Drone</strong><span class="zin">Vier tonen die net naast elkaar liggen. Waar ze elkaar raken ontstaan zwevingen, en alles beweegt in minuten.</span></a><a class="site" href="studio.html#drone">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#echoruimte"><span class="jaren">Naar Pauline Oliveros &middot; vertraging</span><strong>Echoruimte</strong><span class="zin">Drie vertragingslussen die door de ruimte draaien. Zing of speel, en speel samen met je eigen echo.</span></a><a class="site" href="studio.html#echoruimte">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#ciani"><span class="jaren">Naar Suzanne Ciani &middot; 200-serie</span><strong>Ciani-kast</strong><span class="zin">Oscillatoren, functiegeneratoren, lowpass gates, toeval, een sequencer en het aanraakvlak.</span></a><a class="site" href="studio.html#ciani">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#orkest"><span class="jaren">Voor iedereen &middot; alle instrumenten</span><strong>Orkest</strong><span class="zin">Basgitaar, gitaar, harp, piano, orgel, trompet, sax, klarinet, fluit, viool, cello, strijkers, vibrafoon, marimba, koor en meer: allemaal nagebootst, bespeelbaar met het klavier, een midi-keyboard of de OpenTheremin, met Laat horen per instrument en opnemen naar een pad.</span></a><a class="site" href="studio.html#orkest">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#baslijn"><span class="jaren">Voor iedereen &middot; baslijnen</span><strong>Baslijn</strong><span class="zin">Snel een vette baslijn: kies een stijl (boogie, pop jaren 80, funk, reggae, house, synthwave, rock, walking bass, hiphop), de toonsoort uit je nummer en een akkoordenschema. Luister, varieer, en zet hem met geluid en noten op een pad en de tijdlijn.</span></a><a class="site" href="studio.html#baslijn">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#liveperformer"><span class="jaren">Voor iedereen &middot; laat muziek ontstaan</span><strong>Live Performer</strong><span class="zin">Een looper op de klok van de studio: neem lagen op van alles wat klinkt (theremin, Orkest, gitaar, microKORG, met effecten) of van de microfoon, laat drie toeval-stemmen in je toonsoort meespelen (drone, melodie, pols) en vang ze in een laag, zet effecten per laag, en zet alle lagen als sporen in je arrangement.</span></a><a class="site" href="studio.html#liveperformer">open in de studio</a></div>
+    <div class="kaart"><a class="kaartlink" href="studio.html#vormers"><span class="jaren">Voor iedereen &middot; curven in de maat</span><strong>Vormers</strong><span class="zin">Teken een curve en laat die in de maat het volume, het filter, de pan, de breedte, de kraak, de drive, de ruis, de flanger, de galm of de tijd (stotteren, halve tijd, bandstop) sturen, op alles wat je hoort. Naar ShaperBox van Cableguys.</span></a><a class="site" href="studio.html#vormers">open in de studio</a></div>
+  </div>
+
+  <h2>Per pionier: wat er al bestaat</h2>
+  <div class="intro">
+  <p><b>Clara Rockmore.</b> Software van haar of haar stichting is niet gevonden. Moog maakt de Claravox, een theremin die naar haar is genoemd, met een <a href="https://apps.apple.com/np/app/claravox/id1536620093" target="_blank" rel="noopener">app</a> om hem te bedienen. Theremin-plugins van anderen bestaan, bijvoorbeeld van <a href="https://www.kvraudio.com/product/theremin-synth-by-stagecraft-software" target="_blank" rel="noopener">Stagecraft Software</a>. Bij ons: de plugin Theremin.</p>
+  <p><b>Daphne Oram.</b> In 2011 verscheen een <a href="https://www.synthtopia.com/content/2011/08/09/oramics-app-recreates-pioneering-synth-of-daphne-oram-for-ios/" target="_blank" rel="noopener">Oramics-app voor iPhone en iPad</a>, gemaakt met Goldsmiths bij een tentoonstelling in het Science Museum. Of die nog te krijgen is, is niet nagekeken. Een plugin voor de computer is niet gevonden. Bij ons: de Tekenmachine.</p>
+  <p><b>Bebe Barron.</b> Officiële software is niet gevonden. Er is een eerbetoon van een andere maker, <a href="https://synthtopia.com/?p=143548" target="_blank" rel="noopener">Creature From the ID</a> (2024). Bij ons: de plugin Kringen.</p>
+  <p><b>Delia Derbyshire.</b> Een plugin naar haar is niet gevonden. Spitfire Audio heeft een <a href="https://support.spitfireaudio.com/en/articles/11815541-bbc-radiophonic-workshop-faqs" target="_blank" rel="noopener">klankbibliotheek van de BBC Radiophonic Workshop</a>, met één onderdeel dat door haar is ge&iuml;nspireerd. Bij ons: de pads en de bandlussen in de studio.</p>
+  <p><b>&Eacute;liane Radigue.</b> Software van haar is niet gevonden. Van haar instrument, de ARP 2500, bestaan namaakversies van anderen, bijvoorbeeld van <a href="https://sonicstate.com/amped/2021/04/16/arp-2500-recreated-for-voltage-modular/" target="_blank" rel="noopener">Cherry Audio</a>. Bij ons: de plugin Drone.</p>
+  <p><b>Maryanne Amacher.</b> Officiële software is niet gevonden. De plugin <a href="https://cdm.link/otophon-is-a-plug-in-to-play-tones-inside-your-head/" target="_blank" rel="noopener">otophon</a> (2026) van een andere maker laat tonen in je oren ontstaan, met haar werk als achtergrond. Bij ons: het effect Amacher bij de pioniers in de studio.</p>
+  <p><b>Pauline Oliveros.</b> Haar Expanded Instrument System is niet als download te vinden. Het wordt nog wel gebruikt bij concerten. Bij ons: de plugin Echoruimte, en het effect Oliveros bij de pioniers in de studio.</p>
+  <p><b>Wendy Carlos.</b> Software naar haar is niet gevonden. Van de Moog-modulair, waarop zij Switched-On Bach maakte, bestaan versies van Moog zelf (<a href="https://apps.apple.com/au/app/model-15/id1041465860" target="_blank" rel="noopener">Model 15</a>) en van <a href="https://www.arturia.com/products/software-instruments/modular-v/overview" target="_blank" rel="noopener">Arturia</a>. Zij wil zelf niet dat er iets van haar wordt overgenomen, en wij houden ons daaraan. Carlos heeft gevraagd haar werk niet over te nemen; daarom krijgt zij hier geen plugin, alleen een verwijzing naar <a href="https://www.wendycarlos.com" target="_blank" rel="noopener">haar eigen site</a>.</p>
+  <p><b>Laurie Spiegel.</b> Haar programma Music Mouse is in 2026 opnieuw uitgebracht door <a href="https://www.kvraudio.com/product/music-mouse-by-eventide" target="_blank" rel="noopener">Eventide, samen met haar</a>, voor Mac en Windows. Omdat het officieel bestaat, bouwen wij het niet na. Meer over haar werk op <a href="http://retiary.org" target="_blank" rel="noopener">haar eigen site</a>.</p>
+  <p><b>Suzanne Ciani.</b> Software van haar is niet gevonden. Van het Buchla-instrument waarop zij speelde bestaan versies van anderen, bijvoorbeeld de <a href="https://arturia.com/store/buchla-easel-v" target="_blank" rel="noopener">Buchla Easel V</a> van Arturia en een gratis <a href="https://rekkerd.org/kevin-brown-releases-200-c-free-synth-plugin-for-windows" target="_blank" rel="noopener">200 C</a> voor Windows. Bij ons: de Ciani-kast.</p>
+  </div>
+
+  <h2>Plugins delen en aanbieden</h2>
+  <div class="intro">
+  <p>Elke plugin is een los bestand in de map plugins. Zet je de site online met publiceer.bat, dan gaan de plugins mee en kan iedereen ze in de studio gebruiken. Klanken van de Stemkast deel je als bestand met de knop Naar bestand.</p>
+  <p>Voor muziekprogramma's van anderen bestaat er een open standaard voor plugins in de browser, <a href="https://github.com/webaudiomodules" target="_blank" rel="noopener">Web Audio Modules</a>. Daar kunnen onze plugins later naartoe worden omgezet. Een plugin voor programma's als Ableton of Logic (VST of AU) moet apart worden gebouwd.</p>
+  </div>
+</main>
+<script src="pioniers/fotos.js"></script>
+</body>
+</html>

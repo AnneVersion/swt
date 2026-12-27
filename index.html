@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sisters with Transistors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="fonts/lettertypen.css">
 <link rel="stylesheet" href="pioniers/stijl.css">
 <style>
 /* paden vanaf de hoofdmap (in stijl.css staan ze vanaf de map pioniers) */
@@ -28,15 +28,16 @@ main{background:var(--slijtage), var(--lakvlek), url("fotos/blik_room.jpg") padd
   filter:grayscale(1) contrast(.92) brightness(1.2) blur(1.5px);opacity:.5;mix-blend-mode:multiply;
   -webkit-mask-image:radial-gradient(ellipse 52% 60% at 50% 45%, #000 30%, transparent 100%);mask-image:radial-gradient(ellipse 52% 60% at 50% 45%, #000 30%, transparent 100%)}
 </style>
+<link rel="stylesheet" href="plugins/kern/retro.css">
 </head>
 <body>
 
 <div class="fotolaag" aria-hidden="true"><i class="synth"></i><i class="dame"></i></div>
 
 <nav class="hoofdmenu">
-  <span class="merk">Sisters with Transistors</span>
+  <a href="index.html" class="merk actief" title="Naar de beginpagina: de pioniers van de elektronische muziek">Sisters with Transistors</a>
   
-  <a href="studio.html" class="navStudio">Studio</a><a href="index.html" class="navPioniers actief">De pioniers</a><a href="studio.html#gitaar" title="Elektrische gitaar met de muis">Gitaarsolo</a><a href="studio.html#woorden" title="Woorden uit spraak of zang halen">Woorden</a><a href="studio.html#ciani" title="Vereenvoudigde 200-serie, naar Suzanne Ciani">Ciani-kast</a><a href="studio.html#creatie" title="Stuur je creatie op">Stuur je creatie</a>
+  <a href="studio.html" class="navStudio">Studio</a><a href="plugins.html" title="De uitvindingen van de pioniers als plugins">Plugins</a><a href="studio.html#gitaar" title="Elektrische gitaar met de muis">Gitaarsolo</a><a href="studio.html#woorden" title="Woorden uit spraak of zang halen">Woorden</a><a href="studio.html#ciani" title="Vereenvoudigde 200-serie, naar Suzanne Ciani">Ciani-kast</a><a href="studio.html#creatie" title="Stuur je creatie op">Stuur je creatie</a>
 </nav>
 
 <main>
@@ -47,7 +48,9 @@ main{background:var(--slijtage), var(--lakvlek), url("fotos/blik_room.jpg") padd
   </header>
 
   <div class="intro">
-  <p class="leidend">In de <a href="studio.html">studio</a> maak je met je eigen stem een nummer. Daarbij kun je effecten gebruiken die deze pioniers hebben bedacht.</p>
+  <p class="leidend">Deze plek is een ode aan de echte pioniers van de elektronische muziek: <b>Clara Rockmore</b>, <b>Daphne Oram</b>, <b>Bebe Barron</b>, <b>Delia Derbyshire</b>, <b>&Eacute;liane Radigue</b>, <b>Maryanne Amacher</b>, <b>Pauline Oliveros</b>, <b>Wendy Carlos</b>, <b>Laurie Spiegel</b> en <b>Suzanne Ciani</b>. Iedereen kent het geluid van een colaflesje dat opengaat en wordt ingeschonken. Suzanne Ciani maakte het, op haar modulaire synthesizer, en haar naam stond er niet bij. De elektronische muziek viert hoogtijdagen, er gaan miljarden in om, en nog steeds staan er geen vrouwelijke namen op de <a href="https://i-d.co/article/forbes-list-of-top-earning-djs-is-all-male-once-again/" target="_blank" rel="noopener">lijst met meest verdienende dj's</a>. Zonder deze vrouwen had deze industrie niet bestaan.</p>
+
+  <p>De documentaire <a href="https://sisterswithtransistors.com" target="_blank" rel="noopener"><b>Sisters with Transistors</b></a> uit 2020, geregisseerd door Lisa Rovner en verteld door Laurie Anderson, portretteert deze tien pioniers.</p>
 
   <p>Wie googelt wie de grondlegger van de elektronische muziek is, krijgt twee namen. Hier staan de anderen: de vrouwen en de pioniers van kleur die de instrumenten, technieken en klanken bedachten waarop de hele elektronische muziek is gebouwd. Deze site geeft de eer aan wie de eer toekomt.</p>
 
@@ -149,6 +152,11 @@ main{background:var(--slijtage), var(--lakvlek), url("fotos/blik_room.jpg") padd
   <p class="achtergrondbron">De synthesizer met patchkabels op de achtergrond is een tekening, gemaakt met gereedschap/maak_synth.py.</p>
   <p class="voet">Code onder MIT-licentie; foto's en geluiden hebben hun eigen licentie, zie fotos/credits.json en opnames/BRONNEN.md.</p>
   <p class="voet">Klopt er iets niet, of heb je een bron die ik mis, laat het mij weten. Dan pas ik het aan, met vermelding erbij.</p>
+  <h2>Zelf muziek maken</h2>
+  <div class="intro">
+  <p>Met deze plek willen we muzikale creativiteit aanwakkeren, voor iedereen. Voor meisjes, voor jongens en voor iedereen daartussen. Je hebt geen studio nodig en geen dure apparatuur, alleen je stem en je handen. Neem op, verdraai, stapel, en maak iets wat er nog niet was. En in het verlengde van Sophie Straat herhalen wij haar oproep: witte mannen, doe een stap terug en maak ruimte voor je medemens. Witte mannen mogen zeker meedoen, maar wel volgens onze menselijke normen en waarden en op basis van wederzijds respect. Ik verwacht dat het kaf zich dan vanzelf van het koren scheidt.</p>
+  <p>Dat kan in de <a href="studio.html">studio</a>: een complete werkplek in je browser, met de uitvindingen van deze vrouwen als <a href="plugins.html">plugins</a>.</p>
+  </div>
 </main>
 <script src="pioniers/fotos.js"></script>
 </body>

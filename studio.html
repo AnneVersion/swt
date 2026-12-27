@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="fonts/lettertypen.css">
 <title>Sisters with Transistors</title>
 <style>
 /* texturen, gemaakt met gereedschap/maak_textuur.py */
@@ -39,7 +39,7 @@ body{
    Staat er geen bestand, dan blijft alleen het papierkleur over, er gaat
    niets stuk. De foto is bewust vaag en ontkleurd: de achtergrond mag
    vaag zijn, de tekst en de knoppen moeten scherp blijven. */
-:root{--achtergrondfoto:url("fotos/achtergrond-1.jpg")}
+:root{--achtergrondfoto:none}   /* fotos/achtergrond-1.jpg staat niet in de map; zet hier url("fotos/...") als er een foto met licentie is */
 .fotolaag{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:#d3d3d0}
 .fotolaag i{position:absolute;inset:-18px;display:block;
   background:var(--achtergrondfoto) center/cover no-repeat;
@@ -2008,8 +2008,9 @@ input[type=checkbox]::after{background:linear-gradient(90deg,#fff6d6,#e2c46e 40%
 .rectijd{font-family:var(--vijftig);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#5a4a2c;min-width:110px}
 .rectijd.aan{color:#b31d12;font-weight:700}
 #nuScoop{width:260px;height:40px;border:3px solid transparent;border-radius:8px;background:#0b1a14 padding-box, var(--groenmetaal) border-box;box-shadow:inset 0 0 10px rgba(0,0,0,.8)}
-.nulijst{display:flex;align-items:center;flex-wrap:wrap;gap:5px;flex:1;min-width:160px;font-family:var(--vijftig);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5a4a2c}
-.nulijst .nuchip{padding:3px 9px;border-radius:999px;background:#0f6b3f;color:#e8ffe8;font:700 10px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:none;box-shadow:0 0 8px rgba(46,224,138,.7), inset 0 1px 0 rgba(255,255,255,.3)}
+.nulijst{display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden;height:28px;min-height:28px;max-height:28px;contain:layout;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);gap:5px;flex:1;min-width:160px;font-family:var(--vijftig);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5a4a2c}
+.nulijst>span:first-child{flex:0 0 auto}
+.nulijst .nuchip{flex:0 1 auto;min-width:0;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:3px 9px;border-radius:999px;background:#0f6b3f;color:#e8ffe8;font:700 10px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:none;box-shadow:0 0 8px rgba(46,224,138,.7), inset 0 1px 0 rgba(255,255,255,.3)}
 .nulijst .nuchip.beat{background:#8a3814;box-shadow:0 0 8px rgba(226,87,76,.6)}
 .nulijst .nuleeg{opacity:.6}
 .bouwnr{margin-left:auto;font-family:var(--vijftig);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a7b66}
@@ -2024,9 +2025,9 @@ input[type=checkbox]::after{background:linear-gradient(90deg,#fff6d6,#e2c46e 40%
 <div class="stoflaag" aria-hidden="true"></div>
 
 <nav class="hoofdmenu">
-  <span class="merk">Sisters with Transistors</span>
+  <a href="index.html" class="merk" title="Naar de beginpagina: de pioniers van de elektronische muziek">Sisters with Transistors</a>
   
-  <a href="studio.html" class="navStudio">Studio</a><a href="index.html" class="navPioniers">De pioniers</a><a href="studio.html#gitaar" id="navGitaar" title="Elektrische gitaar met de muis">Gitaarsolo</a><a href="studio.html#woorden" id="navWoorden" title="Woorden uit spraak of zang halen">Woorden</a><a href="studio.html#ciani" id="navCiani" title="Vereenvoudigde 200-serie, naar Suzanne Ciani">Ciani-kast</a><a href="#creatie" class="navCreatie" title="Stuur je creatie op">Stuur je creatie</a>
+  <a href="studio.html" class="navStudio">Studio</a><a href="plugins.html" title="De uitvindingen van de pioniers als plugins">Plugins</a><a href="studio.html#gitaar" id="navGitaar" title="Elektrische gitaar met de muis">Gitaarsolo</a><a href="studio.html#woorden" id="navWoorden" title="Woorden uit spraak of zang halen">Woorden</a><a href="studio.html#ciani" id="navCiani" title="Vereenvoudigde 200-serie, naar Suzanne Ciani">Ciani-kast</a><a href="#creatie" class="navCreatie" title="Stuur je creatie op">Stuur je creatie</a>
 </nav>
 
 <div class="waarschuwing" id="bestandsmelding">
@@ -2042,16 +2043,7 @@ input[type=checkbox]::after{background:linear-gradient(90deg,#fff6d6,#e2c46e 40%
   <header class="kop">
     <div class="kopfoto" data-fotoband="achtergrond-3"></div>
     <h1 class="embleemkop plaatkop-embleem"><span class="plaatje"><i class="klink lb"></i><i class="klink rb"></i><i class="klink lo"></i><i class="klink ro"></i><span class="groot">Sisters with Transistors</span><span class="sub">Creative Studio for all</span></span></h1>
-    <p class="ode">Een ode aan <b>Clara Rockmore</b> &middot; <b>Daphne Oram</b> &middot; <b>Bebe Barron</b> &middot; <b>Delia Derbyshire</b> &middot; <b>&Eacute;liane Radigue</b> &middot; <b>Maryanne Amacher</b> &middot; <b>Pauline Oliveros</b> &middot; <b>Wendy Carlos</b> &middot; <b>Laurie Spiegel</b> &middot; <b>Suzanne Ciani</b></p>
-
-    <div class="manifest">
-      <p>Deze plek is een ode aan de echte pioniers van de elektronische muziek: <b>Clara Rockmore</b>, <b>Daphne Oram</b>, <b>Bebe Barron</b>, <b>Delia Derbyshire</b>, <b>&Eacute;liane Radigue</b>, <b>Maryanne Amacher</b>, <b>Pauline Oliveros</b>, <b>Wendy Carlos</b>, <b>Laurie Spiegel</b> en <b>Suzanne Ciani</b>. Iedereen kent het geluid van een colaflesje dat opengaat en wordt ingeschonken. Suzanne Ciani maakte het, op haar modulaire synthesizer, en haar naam stond er niet bij. De elektronische muziek viert hoogtijdagen, er gaan miljarden in om, en nog steeds staan er geen vrouwelijke namen op de <a href="https://i-d.co/article/forbes-list-of-top-earning-djs-is-all-male-once-again/" target="_blank" rel="noopener">lijst met meest verdienende dj's</a>. Zonder deze vrouwen had deze industrie niet bestaan.</p>
-
-      <p>De documentaire <a href="https://sisterswithtransistors.com" target="_blank" rel="noopener"><b>Sisters with Transistors</b></a> uit 2020, geregisseerd door Lisa Rovner en verteld door Laurie Anderson, portretteert deze tien pioniers.</p>
-
-      <p>Met deze plek willen we muzikale creativiteit aanwakkeren, voor iedereen. Voor meisjes, voor jongens en voor iedereen daartussen. Je hebt geen studio nodig en geen dure apparatuur, alleen je stem en je handen. Neem op, verdraai, stapel, en maak iets wat er nog niet was. En in het verlengde van Sophie Straat herhalen wij haar oproep: witte mannen, doe een stap terug en maak ruimte voor je medemens. Witte mannen mogen zeker meedoen, maar wel volgens onze menselijke normen en waarden en op basis van wederzijds respect. Ik verwacht dat het kaf zich dan vanzelf van het koren scheidt.</p>
-    </div>
-    <p class="leesregel linkrij"><a class="lees" href="index.html">Lees wie zij waren</a><a class="lees" href="#" id="startRondleiding">Rondleiding: wat is wat in de studio</a><a class="lees" href="#" id="startDemoBeat">Demo: een beat met een melodie en een effect</a><a class="lees" href="#" id="startDemoStem">Demo: je stem opnemen, knippen en als vocoder</a></p>
+    <p class="leesregel linkrij"><a class="lees" href="index.html">De pioniers</a><a class="lees" href="#" id="startRondleiding">Rondleiding: wat is wat in de studio</a><a class="lees" href="#" id="startDemoBeat">Demo: een beat met een melodie en een effect</a><a class="lees" href="#" id="startDemoStem">Demo: je stem opnemen, knippen en als vocoder</a></p>
   </header>
 
 <div class="werkvlak">
@@ -4945,6 +4937,7 @@ function ketenVan(p) {
 function zetKeten(i, lijst) {
     pads[i].keten = lijst.slice(0, 6);
     pads[i].effect = pads[i].keten[0] || 'geen';
+    if (window.SWT && SWT.dawHerteken) { try { SWT.dawHerteken(); } catch (e) {} }   // de clips op de tijdlijn laten zien dat er een effect op zit
 }
 
 // Bouwt de hele rij achter elkaar: elk effect krijgt de uitgang van het vorige
@@ -5493,10 +5486,10 @@ function speel(i, opTijd, opties) {
     if (ctx.createStereoPanner) {
         const pan = ctx.createStereoPanner();
         pan.pan.value = padPan(i);
-        uit.connect(pan); pan.connect(groepUitgang(pad.groep));
+        uit.connect(pan); pan.connect(opties.doel || groepUitgang(pad.groep));
         pad.klinkt.pan = pan;
     } else {
-        uit.connect(groepUitgang(pad.groep));
+        uit.connect(opties.doel || groepUitgang(pad.groep));
     }
 
     // Wisselen: dit ene keertje een ander effect, het pad zelf blijft zoals het is.
@@ -5510,11 +5503,16 @@ function speel(i, opTijd, opties) {
     huidigPadVolume = 1;
     if (anders) pad.keten = bewaardeKeten;
 
-    if (!pb.synth) bron.start(nu);
+    // opties.offset: later in het geluid beginnen (seconden), bijvoorbeeld als de DAW midden in een clip start
+    if (!pb.synth) bron.start(nu, Math.max(0, Math.min(pad.buffer.duration - 0.01, opties.offset || 0)));
     if (opties.duur) {
-        // een noot uit de pianorol: na de lengte zacht afkappen
+        // een noot uit de pianorol of een korte clip: na de lengte afkappen.
+        // Zit er een effect op, dan stopt alleen het geluid zelf; de galm of echo mag uitklinken.
         const eindT = nu + opties.duur;
-        uit.gain.setValueAtTime(uit.gain.value, Math.max(nu, eindT - 0.03)); uit.gain.linearRampToValueAtTime(0.0001, eindT);
+        const metEffect = ketenVan(pad).length > 0 || !!anders;
+        const kaal = pb.synth ? pb.duur : pad.buffer.duration / Math.pow(2, ((pad.pitch || 0) + (opties.halveTonen || 0)) / 12);
+        const staart = metEffect ? Math.min(8, Math.max(0.3, duur - kaal)) : 0;
+        uit.gain.setValueAtTime(uit.gain.value, Math.max(nu, eindT + staart - 0.03)); uit.gain.linearRampToValueAtTime(0.0001, eindT + staart);
         try { bron.stop(eindT + 0.02); } catch (e) {}
     }
 
@@ -7676,6 +7674,8 @@ function projectGegevens() {
             patroon: patroon.map(x => ({ pad: x.pad, t: x.t })),
             comp: Object.assign({}, comp)
         },
+        // de tijdlijn hoort er ook bij (27-12-2026)
+        project: window.SWT && SWT.daw ? JSON.parse(JSON.stringify(SWT.daw.project)) : undefined,
         pads: pads.map(p => {
             if (!p.buffer) return null;
             const g = alleenGegevens(p);
@@ -7768,11 +7768,14 @@ async function invoerAlles(bestand) {
     try {
         const tekst = await bestand.text();
         const g = JSON.parse(tekst);
+        // een nummer van voor 27-12-2026: alleen de tijdlijn
+        if (g && !g.soort && g.swtNummer && g.project) { SWT.daw.uitBestand(tekst); hint.textContent = 'Nummer geopend: alleen de tijdlijn, zo zijn oudere bestanden bewaard.'; return true; }
         if (!g || g.soort !== 'sisters-with-transistors') {
             hint.textContent = 'Dit is geen bewaarbestand van deze app.';
-            return;
+            return false;
         }
         zorgCtx();
+        if (window.SWT && SWT.daw) SWT.daw.stop();
 
         for (const r of (g.bibliotheek || [])) {
             const f = pcmUit(r.pcm);
@@ -7797,18 +7800,21 @@ async function invoerAlles(bestand) {
             pads[i].pitch = r.pitch || 0;
             pads[i].parms = r.parms || {};
             pads[i].herh = r.herh || {};
-            pads[i].groep = (r.groep === undefined ? -1 : r.groep);
+            pads[i].groep = (r.groep === undefined || r.groep === null ? -1 : r.groep);
             pads[i].volume = (r.volume === undefined ? 1 : r.volume);
             pads[i].pan = r.pan || 0;
         });
 
+        if (g.project && window.SWT && SWT.daw) SWT.daw.uitBestand(tekst);
         zetLusHint(); tekenLus();
         tekenAlles(); bewaarAlles(); tekenBiblio();
         hint.textContent = 'Project teruggezet: ' + (g.pads || []).filter(Boolean).length + ' pads' +
             ((g.bibliotheek || []).length ? ' en ' + g.bibliotheek.length + ' geluiden' : '') + '.';
+        return true;
     } catch (e) {
         console.error(e);
         hint.textContent = 'Terugzetten mislukt: ' + e.message;
+        return false;
     }
 }
 
@@ -7935,7 +7941,7 @@ async function laadAlles() {
                         pads[i].pitch = r.pitch || 0;
                         pads[i].keten = r.keten || (r.effect && r.effect !== 'geen' ? [r.effect] : []); pads[i].midi = r.midi || null; pads[i].gitaar = r.gitaar || null; pads[i].fijn = r.fijn || 0; pads[i].stil = !!r.stil;
                         pads[i].herh = r.herh || {};
-                        pads[i].groep = (r.groep === undefined ? -1 : r.groep);
+                        pads[i].groep = (r.groep === undefined || r.groep === null ? -1 : r.groep);
                         pads[i].volume = (r.volume === undefined ? 1 : r.volume);
                         pads[i].pan = r.pan || 0;
                         pads[i].synth = r.synth || null;
@@ -8301,7 +8307,7 @@ function tekenGroepKoppen() {
             };
             kop.appendChild(b);
             const mo = document.createElement('select'); mo.className = 'beatmodus'; mo.title = 'Hoe de beat door de pads gaat';
-            [['patroon', 'ritme'], ['random', 'random'], ['ombeurt', 'om de beurt'], ['heenweer', 'heen en weer'], ['alles', 'alles tegelijk']].forEach(([v, t]) => {
+            [['patroon', 'ritme (Spijker)'], ['random', 'willekeurig'], ['ombeurt', 'om de beurt'], ['heenweer', 'heen en weer'], ['alles', 'alles tegelijk']].forEach(([v, t]) => {
                 const o = document.createElement('option'); o.value = v; o.textContent = t; mo.appendChild(o);
             });
             mo.value = g.modus || 'random';
@@ -9404,11 +9410,15 @@ function openSolo(padIndices) {
     const rijSel = (label, opties, waarde, bij) => { const l = document.createElement('label'); l.textContent = label; rij2.appendChild(l); const se = document.createElement('select'); opties.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; se.appendChild(o); }); se.value = String(waarde); se.onchange = () => bij(se.value); rij2.appendChild(se); return se; };
     const imp = document.createElement('button'); imp.className = 'mini'; imp.textContent = 'Improviseren';
     imp.title = 'De studio kiest zelf noten uit de toonladder, op de klok'; imp.onclick = () => zetImpro(!st.impro); rij2.appendChild(imp);
-    rijSel('Maatdeel', [[3, '1/4'], [4, '1/8'], [5, '1/16'], [6, '1/8T'], [2, '1/2']], st.maatdeel, v => { st.maatdeel = parseInt(v, 10); });
-    rijSel('Kans', [[1, 'elke stap'], [0.8, 'meestal'], [0.5, 'de helft'], [0.3, 'af en toe']], st.kans, v => { st.kans = parseFloat(v); });
-    rijSel('Sprong', [[1, 'stapje'], [2, 'klein'], [4, 'midden'], [7, 'groot'], [12, 'wild']], st.sprong, v => { st.sprong = parseInt(v, 10); });
+    rijSel('Maatdeel', [[3, '1/4'], [4, '1/8'], [5, '1/16'], [6, '1/8T'], [2, '1/2']], st.maatdeel, v => { st.maatdeel = parseInt(v, 10); zetImpSet(); });
+    rijSel('Stijl', (window.SWT && SWT.improStijlen) || [['zingend', 'zingend']], 'zingend', v => { st.stijl = v; zetImpSet(); });
+    rijSel('Dichtheid', [[1, 'veel noten'], [0.8, 'meestal'], [0.5, 'de helft'], [0.3, 'weinig']], st.kans, v => { st.kans = parseFloat(v); zetImpSet(); });
+    rijSel('Sprong', [[1, 'stapje'], [2, 'klein'], [4, 'midden'], [7, 'groot'], [12, 'wild']], st.sprong, v => { st.sprong = parseInt(v, 10); zetImpSet(); });
     rijSel('Bereik', [['48-72', 'C3 tot C5'], ['36-60', 'C2 tot C4'], ['60-84', 'C4 tot C6'], ['40-80', 'E2 tot G#5']], st.laag + '-' + st.hoog, v => { const [a, b] = v.split('-').map(Number); st.laag = a; st.hoog = b; st.vorige = Math.round((a + b) / 2); tekenKlavier(); });
-    rijSel('Lengte', [[1, 'hele noot'], [0.5, 'half'], [0.25, 'kort'], [2, 'lang laten klinken']], st.lengte, v => { st.lengte = parseFloat(v); });
+    rijSel('Lengte', [[1, 'gebonden'], [0.5, 'half'], [0.25, 'kort'], [2, 'lang laten klinken']], st.lengte, v => { st.lengte = parseFloat(v); zetImpSet(); });
+    const mee = document.createElement('button'); mee.className = 'mini aan'; mee.textContent = 'Antwoordt op mij';
+    mee.title = 'Speel zelf een zinnetje en wacht even: de improvisator antwoordt met jouw ritme en eigen noten'; st.meespelen = true;
+    mee.onclick = () => { st.meespelen = !st.meespelen; mee.classList.toggle('aan', st.meespelen); zetImpSet(); }; rij2.appendChild(mee);
     plaat.appendChild(rij2);
     const voet = document.createElement('div'); voet.className = 'plaatvoet';
     const uitleg = document.createElement('span'); uitleg.className = 'uitleg';
@@ -9425,9 +9435,11 @@ function openSolo(padIndices) {
         return [st.pads[(st.teller++) % st.pads.length]];
     };
     const toetsEls = {};
-    function speelNoot(n, t) {
+    function speelNoot(n, t, opt) {
         const doelen = padVoor(n);
-        doelen.forEach(i => { speel(i, t, { halveTonen: n - 60 }); if (typeof legVast === 'function' && t !== undefined) legVast(i, t); });
+        const o2 = { halveTonen: n - 60 }; if (opt && opt.kracht !== undefined) o2.volume = opt.kracht; if (opt && opt.duur) o2.duur = opt.duur;
+        doelen.forEach(i => { speel(i, t, o2); if (typeof legVast === 'function' && t !== undefined) legVast(i, t); });
+        if (!opt && imp2) imp2.hoor(n);
         const el = toetsEls[n]; if (el) { const w = t === undefined ? 0 : Math.max(0, (t - ctx.currentTime) * 1000); setTimeout(() => { el.classList.add('speelt'); setTimeout(() => el.classList.remove('speelt'), 120); }, w); }
     }
     function tekenKlavier() {
@@ -9445,27 +9457,24 @@ function openSolo(padIndices) {
         }
     }
     tekenKlavier();
-    // improvisator: op elke stap met kans een noot uit de ladder, dichtbij de vorige
-    function improLus() {
-        if (!ctx || !st.impro) return;
-        zetKlokAan();
-        const stap = slagDuur() * (MAATDELEN[st.maatdeel] || 0.5);
-        const tot = ctx.currentTime + 0.12;
-        if (st.volgende < ctx.currentTime - 0.05) st.volgende = volgendRoosterMet(ctx.currentTime + 0.02, stap);
-        while (st.volgende < tot) {
-            if (Math.random() < st.kans) {
-                const kandidaten = [];
-                for (let n = st.laag; n <= st.hoog; n++) if (inLadder(n) && Math.abs(n - st.vorige) <= st.sprong && n !== st.vorige) kandidaten.push(n);
-                if (!kandidaten.length) for (let n = st.laag; n <= st.hoog; n++) if (inLadder(n)) kandidaten.push(n);
-                if (kandidaten.length) { const n = kandidaten[Math.floor(Math.random() * kandidaten.length)]; st.vorige = n; speelNoot(n, st.volgende); }
-            }
-            st.volgende += stap;
-        }
+    // improvisator: speelt in zinnen (vraag en antwoord), met ritmecellen, stapjes en akkoordtonen.
+    // De motor staat in plugins/improvisator.js; hier alleen de koppeling.
+    const STAPPEN = { 1: 1, 2: 2, 4: 3, 7: 4, 12: 6 };
+    function zetImpSet() {
+        if (!imp2) return;
+        imp2.zet({ deel: MAATDELEN[st.maatdeel] || 0.5, dichtheid: st.kans, sprong: STAPPEN[st.sprong] || 3,
+            lengte: st.lengte === 1 ? 0.92 : st.lengte === 2 ? 1.6 : st.lengte, stijl: st.stijl || 'zingend', meespelen: st.meespelen !== false });
     }
+    const imp2 = window.SWT && SWT.maakImprovisator ? SWT.maakImprovisator({
+        speel: (n, t, o) => speelNoot(n, t, o),
+        ladder: () => TOONLADDERS[st.ladder], grond: () => st.grond, bereik: () => [st.laag, st.hoog]
+    }) : null;
+    zetImpSet();
     function zetImpro(aan) {
         st.impro = aan; imp.classList.toggle('aan', aan); imp.textContent = aan ? 'Improviseren aan' : 'Improviseren';
-        if (aan) { zorgCtx(); zetKlokAan(); st.volgende = 0; if (!st.timer) st.timer = setInterval(improLus, 25); }
-        else if (st.timer) { clearInterval(st.timer); st.timer = null; }
+        zetImpSet();
+        if (aan) { zorgCtx(); zetKlokAan(); if (imp2) imp2.start(); }
+        else if (imp2) imp2.stop();
     }
     const ingedrukt = {};
     const opToets = (e) => {
@@ -9487,7 +9496,7 @@ function openSolo(padIndices) {
     plaat.querySelector('.sluitknop').onclick = sluit;
     modal.addEventListener('mousedown', (e) => { if (e.target === modal) sluit(); });
     modal.addEventListener('keydown', (e) => e.stopPropagation());
-    soloPlugin = { st, sluit, speelNoot, zetImpro };
+    soloPlugin = { st, sluit, speelNoot, zetImpro, imp: imp2 };
 }
 
 // ---------------------------------------------------------------- woord extractor
@@ -9698,7 +9707,8 @@ function openWoorden() {
     const rij1 = document.createElement('div'); rij1.className = 'woordrij';
     const knop = (ouder, tekst, doe, titel, klas) => { const b = document.createElement('button'); b.className = 'mini ' + (klas || ''); b.textContent = tekst; b.title = titel || ''; b.onclick = doe; ouder.appendChild(b); return b; };
     const hint = document.createElement('span'); hint.className = 'woordhint'; hint.textContent = 'Spreek of zing iets in, of laad een bestand.';
-    const zegt = (t) => { hint.textContent = t; };
+    let statusEl = null;   // de meldregel onder de knoppen, dicht bij waar je klikt
+    const zegt = (t) => { hint.textContent = t; if (statusEl) { statusEl.textContent = t; statusEl.classList.remove('flits'); void statusEl.offsetWidth; statusEl.classList.add('flits'); } };
     // opnemen met de microfoon
     const recKnop = knop(rij1, '● Opnemen', async () => {
         if (st.opnemer) { st.opnemer.stop(); return; }
@@ -9745,7 +9755,7 @@ function openWoorden() {
     const canvas = document.createElement('canvas'); veld.appendChild(canvas);
     plaat.appendChild(veld);
     const uitlegGolf = document.createElement('p'); uitlegGolf.className = 'woorduitleg';
-    uitlegGolf.textContent = 'Elk stuk heeft twee markers (begin en eind). Sleep een marker om hem te verplaatsen. Dubbelklik in een stuk om het te splitsen, dubbelklik in een leeg deel voor een nieuw stuk, of gebruik + Stuk en Gaten ook hieronder. Klik een stuk om het te kiezen (Ctrl voor meer), Shift-klik om het te horen.';
+    uitlegGolf.textContent = 'Knippen: sleep over de golf, dat wordt een stuk. Klik zet een snijlijn; Splits bij de lijn deelt het stuk daar. Sleep een rode marker om een begin of eind te verplaatsen, dubbelklik in een stuk om het te splitsen. Klik een stuk om het te kiezen (Ctrl voor meer), Shift-klik om het te horen, Delete haalt het gekozen stuk weg.';
     plaat.appendChild(uitlegGolf);
     // de stukken als lijst: elk met een speelknop en een weghaalknop
     const lijst = document.createElement('div'); lijst.className = 'woordrij woordlijst';
@@ -9758,6 +9768,7 @@ function openWoorden() {
             const nr = document.createElement('b'); nr.textContent = (k + 1) + ' · ' + ((w.tot - w.van) / st.sr).toFixed(2).replace('.', ',') + ' s';
             nr.title = 'Klik om te kiezen (Ctrl voor meer)'; nr.onclick = (e) => { if (e.ctrlKey || e.metaKey) { if (st.gekozen.has(k)) st.gekozen.delete(k); else st.gekozen.add(k); } else st.gekozen = new Set([k]); teken(); };
             stuk.appendChild(nr);
+            if (w.effecten.length) { const fx = document.createElement('i'); fx.className = 'woordfx'; fx.textContent = w.effecten.map(e => (WOORDEFFECTEN[e.soort] ? WOORDEFFECTEN[e.soort].naam : 'muis').toLowerCase()).join(' + '); fx.title = 'De effecten op dit stuk, in volgorde'; stuk.appendChild(fx); }
             knop(stuk, '▶', () => speelWoord(k), 'Dit stuk horen, met zijn effecten');
             knop(stuk, '×', () => { st.woorden.splice(k, 1); st.gekozen.clear(); teken(); }, 'Dit stuk weghalen (het geluid blijft in de opname, alleen de markers gaan weg)', 'gevaar');
             lijst.appendChild(stuk);
@@ -9772,7 +9783,7 @@ function openWoorden() {
             if (!beste || lengte < st.sr * 0.05) { zegt('Geen ruimte meer voor een nieuw stuk. Dubbelklik in een stuk om het te splitsen.'); return; }
             const nieuw = { van: beste[0], tot: beste[1], effecten: [], buffer: null };
             const naK = st.woorden.findIndex(w => w.van > nieuw.van); st.woorden.splice(naK >= 0 ? naK : st.woorden.length, 0, nieuw);
-            renderWoord(st.woorden.indexOf(nieuw)).then(() => { st.gekozen = new Set([st.woorden.indexOf(nieuw)]); teken(); });
+            renderWoord(st.woorden.indexOf(nieuw)).then(() => { st.gekozen = new Set([st.woorden.indexOf(nieuw)]); teken(); zegt('Stuk ' + (st.woorden.indexOf(nieuw) + 1) + ' staat erbij en is gekozen. Sleep de rode markers naar de goede plek.'); });
         }, 'Een nieuw stuk in het grootste lege deel; sleep daarna de markers naar de goede plek. Dubbelklik in een stuk splitst het');
         knop(lijst, 'Gaten ook', () => {
             if (!st.bron) return;
@@ -9782,6 +9793,8 @@ function openWoorden() {
             st.woorden = alle.concat(nieuw).sort((a, b) => a.van - b.van);
             Promise.all(st.woorden.map((w, k) => renderWoord(k))).then(() => { teken(); zegt(nieuw.length + ' stukken erbij uit de gaten, zodat niets gemist wordt.'); });
         }, 'Van elk gat tussen de stukken ook een stuk maken, zodat niets wordt gemist');
+        knop(lijst, 'Splits bij de lijn', () => { if (!st.bron) return; if (st.snij === null || st.snij === undefined) { zegt('Klik eerst in de golf: daar komt een snijlijn.'); return; } splitsBij(st.snij); }, 'Deelt het stuk op de plek van de snijlijn (klik in de golf om die te zetten)');
+        knop(lijst, 'Stuk weg', () => { if (!st.gekozen.size) { zegt('Kies eerst een stuk (klik erop).'); return; } st.woorden = st.woorden.filter((w, k) => !st.gekozen.has(k)); st.gekozen.clear(); teken(); zegt('Weg. Het geluid blijft in de opname; alleen de markers zijn weg. Sleep over de golf voor een nieuw stuk.'); }, 'De gekozen stukken weghalen (Delete doet hetzelfde)', 'gevaar');
     }
     // effecten
     const rij2 = document.createElement('div'); rij2.className = 'woordrij effectrij';
@@ -9805,14 +9818,15 @@ function openWoorden() {
         for (let k = 0; k < st.woorden.length; k++) await renderWoord(k);
     }
     const pasKnop = knop(rij2, 'Toepassen', async () => {
+        if (!st.bron || !st.woorden.length) { zegt('Er is nog geen geluid. Neem eerst iets op, laad een bestand of kies Van het gekozen pad.'); return; }
         if (doelSel.value === 'alles') { pasKnop.disabled = true; await effectOpAlles(st.effect, Object.assign({}, st.parms[st.effect])); pasKnop.disabled = false; teken(); zegt(WOORDEFFECTEN[st.effect].naam + ' gezet op de hele opname. Origineel terug maakt het ongedaan.'); return; }
         const doel = st.gekozen.size ? Array.from(st.gekozen) : st.woorden.map((w, k) => k);
         pasKnop.disabled = true;
         for (const k of doel) { st.woorden[k].effecten.push({ soort: st.effect, parms: Object.assign({}, st.parms[st.effect]) }); await renderWoord(k); }
-        pasKnop.disabled = false; teken(); zegt(WOORDEFFECTEN[st.effect].naam + ' gezet op ' + doel.length + ' ' + (doel.length === 1 ? 'woord' : 'woorden') + '. Shift-klik een woord om het te horen.');
+        pasKnop.disabled = false; teken(); zegt(WOORDEFFECTEN[st.effect].naam + ' gezet op ' + (st.gekozen.size ? 'stuk ' + doel.map(k => k + 1).join(', ') : 'alle ' + doel.length + ' stukken') + '. Je hoort het nu; met ▶ bij een stuk hoor je het nog eens. Laatste weg haalt het weer weg.'); if (doel.length === 1) speelWoord(doel[0]); else speelAlles();
     }, 'Het effect op de gekozen woorden zetten (geen keuze = alle woorden); effecten stapelen');
-    knop(rij2, 'Laatste weg', async () => { const doel = st.gekozen.size ? Array.from(st.gekozen) : st.woorden.map((w, k) => k); for (const k of doel) { st.woorden[k].effecten.pop(); await renderWoord(k); } teken(); }, 'Het laatste effect van de gekozen woorden weghalen');
-    knop(rij2, 'Alles schoon', async () => { for (let k = 0; k < st.woorden.length; k++) { st.woorden[k].effecten = []; await renderWoord(k); } teken(); }, 'Alle effecten weg, terug naar het echte geluid');
+    knop(rij2, 'Laatste weg', async () => { const doel = st.gekozen.size ? Array.from(st.gekozen) : st.woorden.map((w, k) => k); let weg = 0; for (const k of doel) { if (st.woorden[k].effecten.length) weg++; st.woorden[k].effecten.pop(); await renderWoord(k); } teken(); zegt(weg ? 'Het laatste effect is weg van ' + weg + (weg === 1 ? ' stuk.' : ' stukken.') : 'Er zat geen effect op ' + (st.gekozen.size ? 'het gekozen stuk.' : 'de stukken.')); }, 'Het laatste effect van de gekozen woorden weghalen');
+    knop(rij2, 'Alles schoon', async () => { for (let k = 0; k < st.woorden.length; k++) { st.woorden[k].effecten = []; await renderWoord(k); } teken(); zegt('Alle effecten zijn weg. De stukken klinken weer zoals ze zijn opgenomen.'); }, 'Alle effecten weg, terug naar het echte geluid');
     plaat.appendChild(rij2);
     // uitvoer
     const rij3 = document.createElement('div'); rij3.className = 'woordrij';
@@ -9842,6 +9856,7 @@ function openWoorden() {
     knop(rij3, 'Geheel bewaren', async () => { const b = geheelBuffer(); if (!b) return; await inBiblio(st.naam + ' (woorden)', b); zegt('Het geheel staat in de bibliotheek.'); }, 'Alle woorden achter elkaar, met effecten, in de bibliotheek');
     knop(rij3, 'Origineel bewaren', async () => { if (!st.bron) return; const b = ctx.createBuffer(1, st.bron.length, st.sr); b.copyToChannel(st.bron, 0); await inBiblio(st.naam + ' (heel)', b); zegt('De hele opname staat in de bibliotheek.'); }, 'De hele opname zoals hij is, in de bibliotheek');
     plaat.appendChild(rij3);
+    statusEl = document.createElement('p'); statusEl.className = 'woordstatus'; statusEl.title = 'Wat de laatste knop deed'; statusEl.textContent = hint.textContent; plaat.appendChild(statusEl);
     // ---- met de muis: een lus van het stuk (of de hele opname) en vier kenmerken ----
     const MUISKENMERKEN = { toon: 'Toon (halve tonen)', vibrato: 'Vibrato', filter: 'Filter (donker/helder)', tremolo: 'Tremolo' };
     const muis = { x: 0.5, y: 0, aan: true, lus: null, toon: 0, vibrato: 0, filter: 1, tremolo: 0, xKen: 'toon', yKen: 'vibrato', knopen: null };
@@ -9860,7 +9875,7 @@ function openWoorden() {
         else { const doel = st.gekozen.size ? Array.from(st.gekozen) : st.woorden.map((w, k) => k); for (const k of doel) { st.woorden[k].effecten.push({ soort: 'muis', parms }); await renderWoord(k); } }
         teken(); zegt('De muisstand is in het geluid gebakken (toon ' + muis.toon.toFixed(1) + ' st, vibrato ' + Math.round(muis.vibrato * 100) + '%, filter ' + Math.round(muis.filter * 100) + '%, tremolo ' + Math.round(muis.tremolo * 100) + '%).');
     }, 'De huidige stand van de muis vast in het geluid zetten (op de gekozen stukken of de hele opname)');
-    knop(rij4, 'Midden', () => { muis.toon = 0; muis.vibrato = 0; muis.filter = 1; muis.tremolo = 0; zetMuis(); tekenMuis(); }, 'Alles terug naar neutraal');
+    knop(rij4, 'Midden', () => { muis.toon = 0; muis.vibrato = 0; muis.filter = 1; muis.tremolo = 0; zetMuis(); tekenMuis(); zegt('De muis staat weer in het midden: geen toonverschuiving, geen vibrato, filter open, geen tremolo.'); }, 'Alles terug naar neutraal');
     plaat.appendChild(rij4);
     const muisVeld = document.createElement('div'); muisVeld.className = 'muisveld';
     const muisCanvas = document.createElement('canvas'); muisVeld.appendChild(muisCanvas);
@@ -10003,10 +10018,12 @@ function openWoorden() {
     async function zoekWoorden() {
         if (!st.bron) return;
         st.woorden = vindWoorden(st.bron, st.sr, st.gevoelig).map(w => ({ van: w.van, tot: w.tot, effecten: [], buffer: null }));
-        st.gekozen.clear();
+        st.gekozen.clear(); st.snij = null;
+        const geen = !st.woorden.length;
+        if (geen) st.woorden.push({ van: 0, tot: st.bron.length, effecten: [], buffer: null });   // altijd iets om te knippen
         for (let k = 0; k < st.woorden.length; k++) await renderWoord(k);
         teken();
-        zegt(st.woorden.length + ' woorden gevonden in ' + (st.bron.length / st.sr).toFixed(1) + ' s. Klopt de verdeling niet, schuif de gevoeligheid of zet zelf markers.');
+        zegt(geen ? 'Geen losse woorden gevonden; de hele opname is nu één stuk. Sleep over de golf om een stuk te knippen, of klik en gebruik Splits bij de lijn.' : st.woorden.length + ' woorden gevonden in ' + (st.bron.length / st.sr).toFixed(1) + ' s. Klopt de verdeling niet, schuif de gevoeligheid, sleep over de golf om te knippen, of zet zelf markers.');
     }
     async function renderWoord(k) {
         const w = st.woorden[k];
@@ -10041,8 +10058,8 @@ function openWoorden() {
         if (st.speelt) { try { st.speelt.stop(); } catch (e) {} }
         const bron = ctx.createBufferSource(); bron.buffer = b; const g = ctx.createGain(); g.gain.value = 0.9; bron.connect(g); g.connect(uitgang()); bron.start(); st.speelt = bron;
     }
-    function speelWoord(k) { const w = st.woorden[k]; const b = ctx.createBuffer(1, w.buffer.length, st.sr); b.copyToChannel(w.buffer, 0); speelBuffer(b); }
-    function speelAlles() { const b = geheelBuffer(); if (b) speelBuffer(b); }
+    function speelWoord(k) { zorgCtx(); if (ctx.state === 'suspended') ctx.resume(); const w = st.woorden[k]; const b = ctx.createBuffer(1, w.buffer.length, st.sr); b.copyToChannel(w.buffer, 0); speelBuffer(b); }
+    function speelAlles() { const b = geheelBuffer(); if (b) { zorgCtx(); if (ctx.state === 'suspended') ctx.resume(); speelBuffer(b); zegt('Je hoort alle stukken achter elkaar, met hun effecten (' + b.duration.toFixed(1).replace('.', ',') + ' s).'); } else zegt('Er is nog geen geluid om af te spelen.'); }
     // ---- tekenen en muis ----
     const g2 = canvas.getContext('2d');
     let sleep = null;
@@ -10076,6 +10093,9 @@ function openWoorden() {
         st.woorden.forEach((w) => {
             [w.van, w.tot].forEach(samp => { const x = xVan(samp, W); g2.strokeStyle = '#c8412d'; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(x, 10); g2.lineTo(x, H - 14); g2.stroke(); g2.fillStyle = '#c8412d'; g2.beginPath(); g2.moveTo(x - 5, 10); g2.lineTo(x + 5, 10); g2.lineTo(x, 17); g2.fill(); });
         });
+        // het bereik dat je aan het slepen bent, en de snijlijn
+        if (knipSel && knipSel.actief) { const a = xVan(Math.min(knipSel.van, knipSel.tot), W), b = xVan(Math.max(knipSel.van, knipSel.tot), W); g2.fillStyle = 'rgba(200,65,45,.22)'; g2.fillRect(a, 10, b - a, H - 24); g2.strokeStyle = '#c8412d'; g2.setLineDash([4, 3]); g2.strokeRect(a + 0.5, 10.5, b - a, H - 24); g2.setLineDash([]); g2.fillStyle = '#8a3814'; g2.font = '700 10px Courier New'; g2.fillText('knip ' + (Math.abs(knipSel.tot - knipSel.van) / st.sr).toFixed(2).replace('.', ',') + ' s', a + 4, H - 20); }
+        else if (st.snij !== null && st.snij !== undefined) { const x = xVan(st.snij, W); g2.strokeStyle = '#3b2a1e'; g2.setLineDash([3, 3]); g2.beginPath(); g2.moveTo(x + 0.5, 10); g2.lineTo(x + 0.5, H - 14); g2.stroke(); g2.setLineDash([]); }
         // tijdas
         g2.fillStyle = '#7a6a55'; g2.font = '9px Courier New';
         const sec = N / st.sr; for (let t = 0; t <= sec; t += sec > 8 ? 1 : 0.5) { const x = xVan(t * st.sr, W); g2.fillText(t.toFixed(1), x - 8, H - 2); }
@@ -10083,6 +10103,27 @@ function openWoorden() {
         // loopt de herhaling, dan opnieuw starten met wat er nu staat (nieuw geluid, ander effect, andere keuze)
         if (muis.lus) { clearTimeout(st.ververs); st.ververs = setTimeout(() => { if (muis.lus) startLus(); }, 250); }
     }
+    // knippen: het bereik a..b wordt een eigen stuk; wat eronder lag wordt ingekort, gesplitst of weggehaald
+    function knip(a, b) {
+        if (b - a < st.sr * 0.02) return;
+        const nieuw = [];
+        st.woorden.forEach(w => {
+            if (w.tot <= a || w.van >= b) { nieuw.push(w); return; }                              // raakt het niet
+            if (w.van < a) nieuw.push({ van: w.van, tot: a, effecten: w.effecten, buffer: null });  // het deel ervoor
+            if (w.tot > b) nieuw.push({ van: b, tot: w.tot, effecten: w.effecten, buffer: null });  // het deel erna
+        });
+        const stuk = { van: a, tot: b, effecten: [], buffer: null };
+        nieuw.push(stuk); nieuw.sort((x, y) => x.van - y.van);
+        st.woorden = nieuw.filter(w => w.tot - w.van >= st.sr * 0.01);
+        Promise.all(st.woorden.map((w, k) => renderWoord(k))).then(() => { const k = st.woorden.indexOf(stuk); st.gekozen = new Set([k]); st.snij = null; teken(); zegt('Geknipt: stuk ' + (k + 1) + ' (' + ((b - a) / st.sr).toFixed(2).replace('.', ',') + ' s) is gekozen. Shift-klik om het te horen, of kies een effect.'); });
+    }
+    function splitsBij(samp) {
+        const k = st.woorden.findIndex(w => samp > w.van + 200 && samp < w.tot - 200);
+        if (k < 0) { zegt('De lijn staat niet in een stuk. Klik eerst in een stuk, of sleep over de golf om te knippen.'); return; }
+        const w = st.woorden[k]; const nieuw = { van: samp, tot: w.tot, effecten: w.effecten.slice(), buffer: null }; w.tot = samp; st.woorden.splice(k + 1, 0, nieuw);
+        Promise.all([renderWoord(k), renderWoord(k + 1)]).then(() => { st.gekozen = new Set([k + 1]); teken(); zegt('Gesplitst: stuk ' + (k + 1) + ' en ' + (k + 2) + '.'); });
+    }
+    let knipSel = null;
     function markerBij(x, W) {
         let best = null, dist = 7;
         st.woorden.forEach((w, k) => { [['van', w.van], ['tot', w.tot]].forEach(([veldNaam, samp]) => { const dx = Math.abs(xVan(samp, W) - x); if (dx < dist) { dist = dx; best = { k, veld: veldNaam }; } }); });
@@ -10095,6 +10136,7 @@ function openWoorden() {
         if (e.button === 2) { e.preventDefault(); if (m) { const w = st.woorden[m.k]; if (m.veld === 'van' && m.k > 0) { st.woorden[m.k - 1].tot = w.tot; st.woorden.splice(m.k, 1); renderWoord(m.k - 1).then(teken); } else if (m.veld === 'tot' && m.k + 1 < st.woorden.length) { st.woorden[m.k + 1].van = w.van; st.woorden.splice(m.k, 1); renderWoord(m.k).then(teken); } else { st.woorden.splice(m.k, 1); teken(); } st.gekozen.clear(); } return; }
         if (m) { sleep = m; e.preventDefault(); return; }
         const samp = sampVan(x, W);
+        if (e.button === 0 && !e.shiftKey) { knipSel = { van: samp, tot: samp, actief: false }; st.snij = samp; }
         const k = st.woorden.findIndex(w => samp >= w.van && samp < w.tot);
         if (k < 0) { if (!e.ctrlKey) st.gekozen.clear(); teken(); return; }
         if (e.shiftKey) { speelWoord(k); return; }
@@ -10104,13 +10146,14 @@ function openWoorden() {
     });
     veld.addEventListener('contextmenu', (e) => e.preventDefault());
     veld.addEventListener('mousemove', (e) => {
+        if (knipSel && st.bron && (e.buttons & 1)) { const r = veld.getBoundingClientRect(); knipSel.tot = sampVan(e.clientX - r.left, r.width); knipSel.actief = Math.abs(knipSel.tot - knipSel.van) > st.sr * 0.02; if (knipSel.actief) { st.snij = null; teken(); } return; }
         if (!sleep || !st.bron) return;
         const r = veld.getBoundingClientRect(); const samp = sampVan(e.clientX - r.left, r.width);
         const w = st.woorden[sleep.k];
         if (sleep.veld === 'van') w.van = Math.min(samp, w.tot - 100); else w.tot = Math.max(samp, w.van + 100);
         teken();
     });
-    const losMarker = () => { if (sleep) { const k = sleep.k; sleep = null; renderWoord(k).then(teken); } };
+    const losMarker = () => { if (sleep) { const k = sleep.k; sleep = null; renderWoord(k).then(teken); } if (knipSel) { const q = knipSel; knipSel = null; if (q.actief) knip(Math.min(q.van, q.tot), Math.max(q.van, q.tot)); else teken(); } };
     veld.addEventListener('mouseup', losMarker); veld.addEventListener('mouseleave', losMarker);
     veld.addEventListener('dblclick', (e) => {
         if (!st.bron) return;
@@ -10123,11 +10166,12 @@ function openWoorden() {
     const sluit = () => { stopLus(); if (st.opnemer) { try { st.opnemer.stop(); } catch (e) {} } if (st.speelt) { try { st.speelt.stop(); } catch (e) {} } modal.remove(); woordenPlugin = null; };
     plaat.querySelector('.sluitknop').onclick = sluit;
     modal.addEventListener('mousedown', (e) => { if (e.target === modal) sluit(); });
-    modal.addEventListener('keydown', (e) => e.stopPropagation());
+    modal.addEventListener('keydown', (e) => { e.stopPropagation(); if ((e.key === 'Delete' || e.key === 'Backspace') && st.gekozen.size && !e.target.matches('input,select,textarea')) { e.preventDefault(); st.woorden = st.woorden.filter((w, k) => !st.gekozen.has(k)); st.gekozen.clear(); teken(); zegt('Stuk weg. Sleep over de golf voor een nieuw stuk.'); } });
     document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' && woordenPlugin) { sluit(); document.removeEventListener('keydown', esc); } });
     window.addEventListener('resize', () => { if (woordenPlugin) teken(); });
     requestAnimationFrame(teken);
-    st.zetBron = zetBron; st.teken = teken; st.geheelBuffer = geheelBuffer;
+    if (!modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1'); veld.addEventListener('mousedown', () => { try { modal.focus({ preventScroll: true }); } catch (e) {} });
+    st.zetBron = zetBron; st.teken = teken; st.geheelBuffer = geheelBuffer; st.knip = knip; st.splitsBij = splitsBij;
 }
 
 // ---------------------------------------------------------------- gitaarsolo
@@ -10497,6 +10541,23 @@ function openGitaar() {
     const maatKnop = document.createElement('button'); maatKnop.className = 'mini aan'; maatKnop.textContent = 'Op de maat';
     maatKnop.title = 'Licks en noten beginnen op de volgende tel van de studio, zodat het strak klinkt'; maatKnop.onclick = () => { st.opDeMaat = !st.opDeMaat; maatKnop.classList.toggle('aan', st.opDeMaat); };
     lrij.appendChild(maatKnop);
+    // improviseren: de gitaar speelt zelf solozinnen in de ladder van de gekozen klank (plugins/improvisator.js)
+    const gitImp = window.SWT && SWT.maakImprovisator ? SWT.maakImprovisator({
+        speel: (n, t, o) => { const sp = spelVan(); pluk(n, t, { demp: sp.demp, helder: sp.helder, volume: o.kracht, duur: Math.max(0.25, Math.min(sp.duur || 3, o.duur + 0.4)) }); const w = Math.max(0, (t - ctx.currentTime) * 1000); setTimeout(() => { st.noot = n; st.flits = performance.now(); if (!tekenLoop) teken(); }, w); },
+        ladder: () => ladderVan().ladder, grond: () => ((ladderVan().grond % 12) + 12) % 12,
+        bereik: () => { const g = ladderVan().grond; return [g, g + 24]; }
+    }) : null;
+    if (gitImp) {
+        gitImp.zet({ deel: 0.5, dichtheid: 0.6, sprong: 3, lengte: 0.95, stijl: 'blues', meespelen: true });
+        const ik = document.createElement('button'); ik.className = 'mini'; ik.textContent = 'Improviseren';
+        ik.title = 'De gitaar speelt zelf solozinnen: een vraag, dan een antwoord dat op de grondtoon eindigt. Speel zelf een zinnetje en wacht even, dan antwoordt hij';
+        ik.onclick = () => { if (gitImp.aan()) { gitImp.stop(); ik.classList.remove('aan'); ik.textContent = 'Improviseren'; } else { zetKlokAan(); gitImp.start(); ik.classList.add('aan'); ik.textContent = 'Improviseren aan'; } };
+        lrij.appendChild(ik);
+        const ist = document.createElement('select'); ist.title = 'Hoe de gitaar improviseert';
+        ((window.SWT && SWT.improStijlen) || [['blues', 'blues']]).forEach(([v, t]) => ist.add(new Option(t, v))); ist.value = 'blues';
+        ist.onchange = () => gitImp.zet({ stijl: ist.value }); lrij.appendChild(ist);
+        gitaar.imp = gitImp;
+    }
     const boogieKnop = document.createElement('button'); boogieKnop.className = 'mini'; boogieKnop.textContent = 'Boogie mee';
     boogieKnop.title = 'Een lopende boogie-bas op de grondtoon van de klank, in het tempo van de studio, om overheen te spelen';
     boogieKnop.onclick = () => { if (st.boogie) stopBoogie(); else startBoogie(); };
@@ -10507,14 +10568,15 @@ function openGitaar() {
     const rlabel = document.createElement('span'); rlabel.className = 'gitaarlabel'; rlabel.textContent = 'Ritme'; rrij.appendChild(rlabel);
     let ritmeTimer = null, ritmeVolgende = 0; st.ritme = null;
     const ritmeKnoppen = {};
-    const stopRitme = () => { if (ritmeTimer) clearInterval(ritmeTimer); ritmeTimer = null; st.ritme = null; Object.values(ritmeKnoppen).forEach(b => b.classList.remove('aan')); };
+    const stopRitme = () => { if (ritmeTimer) clearInterval(ritmeTimer); ritmeTimer = null; st.ritme = null; Object.values(ritmeKnoppen).forEach(b => b.classList.remove('aan')); if (ritmeKnoppen.eigen) ritmeKnoppen.eigen.textContent = '▶ Speel'; };
     const startRitme = (k) => {
         stopRitme(); stopBoogie();
         zorgCtx(); if (ctx.state === 'suspended') ctx.resume(); zetKlokAan();
         st.ritme = k; ritmeKnoppen[k].classList.add('aan');
-        const r = GITAARRITMES[k]; const pat = r.pat.replace(/\s+/g, ''); const stappen = pat.length;
+        const r = GITAARRITMES[k];
         ritmeVolgende = volgendRoosterMet(ctx.currentTime + 0.05, tel() * 4);
         const plan = () => {
+            const pat = r.pat.replace(/\s+/g, ''); const stappen = pat.length;
             const T = tel(); const maat = 4 * T; const stapT = maat / stappen;
             while (ritmeVolgende < ctx.currentTime + 0.6) {
                 // in solo-stand: een akkoord op de grondtoon van de ladder, mineur of majeur zoals de ladder is;
@@ -10664,7 +10726,32 @@ function openGitaar() {
         const ak = document.createElement('div'); ak.className = 'gitaarrij'; const akl = document.createElement('span'); akl.className = 'gitaarlabel'; akl.textContent = 'Akkoord'; ak.appendChild(akl); ak.appendChild(akkoorden);
         rij.remove();
         blok('Wat je speelt', '1', [kijk], true);
-        blok('Speelwijze', '2', [sp, ak]);
+        // aanslagen: los, met de knoppen of de pijltjes
+        const as = document.createElement('div'); as.className = 'gitaarrij'; as.innerHTML = '<span class="gitaarlabel">Aanslag</span>';
+        [['↓ Neer', 'neer', 'Van de lage naar de hoge snaar, vol. Toets: pijltje omlaag of spatie'], ['↑ Op', 'op', 'Terug van hoog naar laag, lichter: de opslag. Toets: pijltje omhoog'], ['✕ Gedempt', 'gedempt', 'Een korte tik met de hand op de snaren, het funk-geluid. Shift ingedrukt houden dempt alles']].forEach(([t, r, u]) => { const b = document.createElement('button'); b.className = 'mini'; b.textContent = t; b.title = u; b.onclick = () => slaAan(r); as.appendChild(b); });
+        // je eigen aanslagen: zestien stappen per maat, elke klik wisselt
+        GITAARRITMES.eigen = { naam: 'Eigen', uitleg: 'Je eigen aanslagen', sw: false, pat: 'D...D.U..UD.D.U.' };
+        const er = document.createElement('div'); er.className = 'gitaarrij gitaareigen'; er.innerHTML = '<span class="gitaarlabel" title="Klik een vakje: ↓ neer, ↑ op, ✕ gedempt, B bas, leeg. Vier vakjes is één tel">Eigen ritme</span>';
+        const cellen = document.createElement('div'); cellen.className = 'gitaarcellen'; er.appendChild(cellen);
+        const TEKEN = { '.': '', D: '↓', U: '↑', M: '✕', B: 'B' }, VOLG = { '.': 'D', D: 'U', U: 'M', M: 'B', B: '.' };
+        const tekenCellen = () => { cellen.innerHTML = ''; GITAARRITMES.eigen.pat.split('').forEach((c, i) => { const b = document.createElement('button'); b.className = 'gcel' + (i % 4 === 0 ? ' tel' : '') + (c !== '.' ? ' vol' : ''); b.textContent = TEKEN[c]; b.title = 'Stap ' + (i + 1) + (i % 4 === 0 ? ', tel ' + (i / 4 + 1) : '') + '. Klik: ↓ neer, ↑ op, ✕ gedempt, B bas, leeg'; b.onclick = () => { const a = GITAARRITMES.eigen.pat.split(''); a[i] = VOLG[a[i]]; GITAARRITMES.eigen.pat = a.join(''); tekenCellen(); }; cellen.appendChild(b); }); };
+        tekenCellen();
+        const eigenKnop = document.createElement('button'); eigenKnop.className = 'mini'; eigenKnop.textContent = '▶ Speel'; eigenKnop.title = 'Je eigen aanslagen in een lus, met het akkoord van nu, op het tempo van de studio. Wissel ondertussen van akkoord met 1 tot 8';
+        ritmeKnoppen.eigen = eigenKnop; eigenKnop.onclick = () => { if (st.ritme === 'eigen') { stopRitme(); eigenKnop.textContent = '▶ Speel'; } else { startRitme('eigen'); eigenKnop.textContent = '■ Stop'; } };
+        const leegKnop = document.createElement('button'); leegKnop.className = 'mini'; leegKnop.textContent = 'Leeg'; leegKnop.title = 'Alle vakjes leeg'; leegKnop.onclick = () => { GITAARRITMES.eigen.pat = '................'; tekenCellen(); };
+        er.appendChild(eigenKnop); er.appendChild(leegKnop);
+        // de hendels: tremolo-arm (veert terug) en wah-pedaal
+        const hendel = (label, uitleg, veert, lees, zet) => { const r = document.createElement('div'); r.className = 'gitaarrij'; r.innerHTML = '<span class="gitaarlabel">' + label + '</span>'; const baan = document.createElement('div'); baan.className = 'ghendel' + (veert ? ' veert' : ''); baan.title = uitleg; const knop = document.createElement('i'); baan.appendChild(knop); r.appendChild(baan);
+            const toon = () => { knop.style.left = (lees() * 100) + '%'; }; let sleept = false;
+            const naar = (e) => { const b = baan.getBoundingClientRect(); zet(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width))); toon(); };
+            baan.addEventListener('pointerdown', (e) => { sleept = true; baan.setPointerCapture(e.pointerId); naar(e); });
+            baan.addEventListener('pointermove', (e) => { if (sleept) naar(e); });
+            baan.addEventListener('pointerup', () => { sleept = false; if (veert) { zet(0.5); toon(); } });
+            toon(); r.toon = toon; return r; };
+        const arm = hendel('Tremolo-arm', 'Sleep naar links: de toon zakt, zoals de whammy-bar van een Stratocaster. Laat los: hij veert terug. Met een keyboard: het pitchbend-wiel', true, () => 1 - st.y, (v) => { st.y = 1 - v; zetBend(); teken(); });
+        const pedaal = hendel('Wah-pedaal', 'Links is het pedaal omhoog (donker), rechts ingetrapt (fel). Met een keyboard: het modulatiewiel', false, () => st.x, (v) => { st.x = v; zetWah(); teken(); });
+        gitaar.hendels = () => { arm.toon(); pedaal.toon(); };
+        blok('Speelwijze', '2', [sp, ak, as, er, arm, pedaal], true);
         const zr = document.createElement('div'); zr.className = 'gitaarrij'; const zl = document.createElement('span'); zl.className = 'gitaarlabel'; zl.textContent = 'Stem'; zr.appendChild(zl); zr.appendChild(zingKnop); zr.appendChild(vocKnop); zr.appendChild(vocVrij);
         blok('Klank', '3', [prij, zr], true);
         blok('Licks en ritmes', '4', [lrij, rrij]);
@@ -10731,6 +10818,11 @@ function openGitaar() {
     const ladderNoot = (i) => { const l = ladderVan(); const n = l.ladder.length; return l.grond + l.ladder[((i % n) + n) % n] + 12 * Math.floor(i / n); };
     // de dichtstbijzijnde noot uit de ladder, in welk octaaf dan ook
     const naarLadder = (midi) => { let best = null, afst = 99; for (let i = -10; i < 30; i++) { const m = ladderNoot(i); const d = Math.abs(m - midi); if (d < afst) { afst = d; best = m; } } return best; };
+    // voor de midi-plugin: een noot van buiten speelt de gitaar
+    gitaar.speelMidi = (n, k) => { soloNoot(n, k); if (gitImp) gitImp.hoor(n); };
+    // de wielen van een keyboard: pitchbend is de tremolo-arm, het modulatiewiel het wah-pedaal
+    gitaar.buig = (b) => { st.y = 0.5 - b * 0.5 / 2; zetBend(); teken(); if (gitaar.hendels) gitaar.hendels(); };
+    gitaar.cc = (nr, w) => { if (nr === 1 || nr === 11) { st.x = w / 127; zetWah(); teken(); if (gitaar.hendels) gitaar.hendels(); } };
     // een solonoot: nieuw aanslaan, of in de vorige glijden als de klank dat doet (slide, legato)
     const soloNoot = (midi, kracht) => {
         const sp = spelVan(); const nu = ctx.currentTime + 0.005;
@@ -10751,10 +10843,14 @@ function openGitaar() {
         }
         st.flits = performance.now(); teken();
     };
-    const slaAan = () => {
+    const slaAan = (richting) => {
         zorgCtx(); if (ctx.state === 'suspended') ctx.resume();
         const nu = ctx.currentTime + 0.005;
         const noten = GITAARAKKOORDEN[st.akkoord][1];
+        // een losse aanslag: neer (van de lage snaar naar de hoge), op (terug, lichter) of gedempt (een korte tik)
+        if (richting === 'op') { noten.slice().reverse().slice(0, 4).forEach((m, k) => pluk(m, nu + k * 0.014, { demp: gedempt ? 0.97 : 0.993, helder: 0.75, volume: 0.6 })); st.flits = performance.now(); teken(); return; }
+        if (richting === 'gedempt') { noten.slice(0, 4).forEach((m, k) => pluk(m, nu + k * 0.006, { demp: 0.93, helder: 0.9, gate: 0.05, volume: 0.6 })); st.flits = performance.now(); teken(); return; }
+        if (richting === 'neer' && st.stijl === 'lead') { noten.forEach((m, k) => pluk(m, nu + k * 0.018, { demp: gedempt ? 0.97 : 0.996, helder: 0.5, volume: 0.8 })); st.flits = performance.now(); teken(); return; }
         if (st.stijl === 'strum') noten.forEach((m, k) => pluk(m, nu + k * 0.018, { demp: gedempt ? 0.97 : 0.996, helder: 0.5, volume: 0.8 }));
         else if (st.stijl === 'funk') noten.forEach((m, k) => pluk(m, nu + k * 0.008, { demp: 0.985, helder: 0.9, gate: 0.09, volume: 0.9 }));
         else if (st.stijl === 'power') [noten[0], noten[0] + 7, noten[0] + 12].forEach((m, k) => pluk(m, nu + k * 0.012, { demp: gedempt ? 0.975 : 0.997, helder: 0.4, volume: 0.9, duur: 3 }));
@@ -10997,6 +11093,8 @@ function openGitaar() {
             soloNoot(noot, 1); return;
         }
         if (k === ' ' && !e.repeat) { e.preventDefault(); slaAan(); }
+        if (e.key === 'ArrowDown' && !e.repeat) { e.preventDefault(); slaAan('neer'); }
+        if (e.key === 'ArrowUp' && !e.repeat) { e.preventDefault(); slaAan('op'); }
     };
     const toetsLos = (e) => { if (e.key === 'Shift') { gedempt = false; teken(); } };
     document.addEventListener('keydown', toets); document.addEventListener('keyup', toetsLos);
@@ -11013,6 +11111,7 @@ function openGitaar() {
         document.removeEventListener('keydown', toets); document.removeEventListener('keyup', toetsLos); document.removeEventListener('pointerlockchange', lockWissel);
         st.bronnen.forEach(b => { try { b.stop(); } catch (e) {} });
         setTimeout(() => { try { uit.disconnect(); eind.disconnect(); galmZend.disconnect(); } catch (e) {} }, 2000);
+        if (gitaar && gitaar.imp) gitaar.imp.stop();
         modal.remove(); gitaar = null;
     };
     plaat.querySelector('.sluitknop').onclick = sluit;
@@ -11130,6 +11229,8 @@ function openCiani() {
     };
     st.gespeeld = []; st.rolStart = 0;
     const aanslag = (halve, t) => { zetNoot(halve, t); vuur(st.fg1, FG1, t); if (!st.fg2.cyclisch) vuur(st.fg2, FG2, t); flits(halve, t); st.gespeeld.push({ t, noot: st.grond + halve }); };
+    // voor de midi-plugin: een noot van buiten speelt de kast
+    st.speelMidi = (noot) => aanslag(noot - st.grond, ctx.currentTime + 0.003);
     // sequencer op de klok van de studio
     let seqTimer = null, seqVolgende = 0;
     const seqLus = () => {
@@ -12156,16 +12257,36 @@ function vulPionierParms(soort) {
     if (lijst.length) {
         const terug = document.createElement('button');
         terug.textContent = 'Standaardklank';
+        // staat alles al op de standaard, dan is er niets terug te zetten: dan is de knop grijs
+        const isStandaard = () => { const nu = parmsVan(gekozen, soort); return lijst.every(def => Number(nu[def.s]) === Number(def.standaard)); };
+        const zetTerugKnop = () => {
+            const st = isStandaard(); terug.disabled = st;
+            terug.title = st ? 'De knoppen staan al op de standaardklank van ' + (EFFECTEN[soort] ? EFFECTEN[soort].label : 'dit effect') + '. Draai aan een knop, dan kun je hiermee terug'
+                             : 'Alle knoppen terug naar de standaardklank: ' + lijst.map(def => def.label.toLowerCase() + ' ' + String(def.standaard).replace('.', ',') + (def.e || '')).join(', ');
+        };
         terug.onclick = () => {
             gekozenPads().forEach(i => { if (pads[i].parms) delete pads[i].parms[soort]; });
             bewaarAlles();
             const nu = parmsVan(gekozen, soort);
             lijst.forEach((def, n) => elementen[n].zet(nu[def.s]));
             planVenster();
+            zetTerugKnop();
+            const info = document.getElementById('pluginInfo'); if (info) info.textContent = 'Terug op de standaardklank';
             speel(gekozen);
         };
+        knoppen.addEventListener('pointerup', () => setTimeout(zetTerugKnop, 50));
+        knoppen.addEventListener('wheel', () => setTimeout(zetTerugKnop, 50));
+        knoppen.addEventListener('dblclick', () => setTimeout(zetTerugKnop, 50));
+        zetTerugKnop();
         voet.appendChild(terug);
     }
+
+    // het geluid zonder effect, om te vergelijken
+    const droogKnop = document.createElement('button');
+    droogKnop.textContent = 'Zonder effect';
+    droogKnop.title = 'Het pad zonder effect afspelen, om te horen wat het effect doet. Het effect blijft erop staan';
+    droogKnop.onclick = () => { const p = pads[gekozen]; const k = p.keten, e = p.effect; p.keten = []; p.effect = 'geen'; try { speel(gekozen); } finally { p.keten = k; p.effect = e; } };
+    voet.appendChild(droogKnop);
 
     const uitleg = document.createElement('span');
     uitleg.className = 'uitleg';
@@ -12714,13 +12835,15 @@ window.addEventListener('resize', () => { tekenAlles(); tekenLus(); tekenOram();
 // onderdeel, met een regel uitleg erbij. Loopt vanzelf door, Volgende en Stop
 // werken ook.
 const RONDLEIDING = [
-    ['.pad', 'Dit is een pad. Klik erop, of druk op de letter rechtsboven, en je hoort wat erop staat.'],
-    ['.pad .opnameknop', 'De rode knop is de microfoon. Klik, zeg of zing iets, klik nog eens: je stem staat op het pad.'],
-    ['.zijkant.vrij', 'Vrije geluiden, allemaal vrij te gebruiken. Pad zet er een op een pad, Alles naar groep zet een heel instrument klaar in een eigen groep.'],
-    ['.groepvak', 'Een groep. Beat laat de pads van de groep een ritme spelen op het tempo van de studio. Ritme kiest welk ritme, Opbouw laat het groeien.'],
-    ['#tvakMaat', 'Tempo en raster. Quantize laat alles wat je speelt op de tel vallen.'],
-    ['#tvakSolo', 'De grote instrumenten: Gitaarsolo, Woorden en de Ciani-kast. Elk met een eigen kast en plugins van de pioniers.'],
-    ['#tvakMix', 'Opnemen wat je hoort maakt er een wav van. Die kun je bewaren, of naar ons mailen.'],
+    ['.dawtransport', 'De transportbalk: afspelen, stoppen, opnemen, lus en klik. Rechts het tempo, de toonsoort, het raster, en bewaren of exporteren als wav of midi.'],
+    ['.swnurij', 'REC neemt alles op wat klinkt. Daarnaast zie je het geluid en welke geluiden nu spelen.'],
+    ['.swinstrumenten', 'De instrumenten. Elk opent in een eigen venster. Wat je daar opneemt, komt op een pad en meteen op een nieuw spoor.'],
+    ['.swtabs', 'De bibliotheek: geluiden, patronen en melodieën om naar de tijdlijn te slepen, de pads om zelf op te nemen, en je eigen en vrije geluiden.'],
+    ['.pad .opnameknop', 'Op het tabblad Pads: de rode knop is de microfoon. Klik, zeg of zing iets, klik nog eens: je stem staat op het pad.'],
+    ['.dawtijdlijn', 'De tijdlijn met de sporen. Sleep een geluid hierheen, schuif clips, rek ze langer, en shift-slepen op de liniaal maakt een lus.'],
+    ['.dawspoorerbij', 'Hier voeg je een spoor toe: een geluid, een melodie met een eigen synth, een patroon, of een geluid uit een bestand op je computer.'],
+    ['.swgekozen', 'Klik een geluid aan, dan staan hier de effecten en het knippen van dat geluid.'],
+    ['.dawmix', 'Het mengpaneel: volume, links-rechts en effecten per spoor, en de uitgang met de compressor en het stof.'],
     ['#creatie', 'Helemaal onderaan: stuur je creatie. Ik luister graag.']
 ];
 let rondleidingStap = -1, rondleidingTimer = null;
@@ -12844,8 +12967,24 @@ async function toonRondleiding(n, stil) {
     rondleidingStap = n;
     const stap = rondleidingStappen[n];
     const sel = Array.isArray(stap) ? stap[0] : stap.sel, tekst = Array.isArray(stap) ? stap[1] : stap.tekst;
-    if (!stil && stap.doe) { try { await stap.doe(); } catch (e) { console.warn('demo stap mislukt', e); } if (rondleidingStap !== n) return; }
-    const el = typeof sel === 'function' ? sel() : document.querySelector(sel);
+    if (!stil && stap.doe) {
+        try { await stap.doe(); }
+        catch (e) {
+            // een stap die niet lukt: de demo stopt met uitleg, in plaats van door te gaan met stappen die er op voortbouwen
+            console.warn('demo stap mislukt', e);
+            const bak0 = document.getElementById('rondleidingBak');
+            const reden = /vrije geluiden|piano|stem/i.test(e.message || '') ? 'Voor deze demo zijn de vrije geluiden nodig. Open de studio via start.bat, dan worden ze geladen.' : 'Deze stap lukte niet: ' + (e.message || e) + '.';
+            bak0.querySelector('.rltekst').textContent = reden; bak0.querySelector('.rltel').textContent = '';
+            rondleidingStappen = rondleidingStappen.slice(0, n); return;
+        }
+        if (rondleidingStap !== n) return;
+    }
+    let el = typeof sel === 'function' ? sel() : document.querySelector(sel);
+    // nieuwe indeling: een onderdeel in een gesloten tabblad eerst zichtbaar maken; een geparkeerd onderdeel overslaan
+    if (el && el.closest) {
+        const paneel = el.closest('.swpaneel'); if (paneel && paneel.hidden) { const t = document.querySelector('.swtab[data-tab="' + paneel.dataset.tab + '"]'); if (t) t.click(); }
+        if (el.closest('.swparkeer') || el.closest('[hidden]')) el = null;
+    }
     const bak = document.getElementById('rondleidingBak');
     const vlek = bak.querySelector('.rlvlek'), ballon = bak.querySelector('.rlballon');
     bak.querySelector('.rltekst').textContent = tekst;
@@ -12898,8 +13037,9 @@ document.getElementById('startRondleiding').addEventListener('click', startRondl
         if (losGroep.beat) delen.push({ t: 'Beat Los', k: 'beat' });
         pads.forEach((p, i) => { if (p.buffer && p.speelStart !== undefined && nu >= p.speelStart && nu < p.speelStart + Math.min(6, p.speelTotaal || 0)) delen.push({ t: p.naam || ('pad ' + (i + 1)), k: 'klinkt' }); });
         if (gitaar) delen.push({ t: 'Gitaarsolo', k: 'klinkt' });
+        if (typeof SWT !== 'undefined' && SWT.watKlinkt) { try { SWT.watKlinkt().forEach(t => delen.push({ t, k: t.startsWith('Tijdlijn') ? 'beat' : 'klinkt' })); } catch (e) {} }
         const sleutel = delen.map(x => x.t).join('|');
-        if (sleutel !== vorige) { vorige = sleutel; lijst.innerHTML = delen.length ? '<span>Nu klinkt:</span>' + delen.map(x => '<span class="nuchip ' + x.k + '">' + x.t.replace(/[<>&]/g, '') + '</span>').join('') : '<span class="nuleeg">Nu klinkt: niets</span>'; }
+        if (sleutel !== vorige) { vorige = sleutel; lijst.innerHTML = delen.length ? '<span>Nu klinkt:</span>' + delen.map(x => '<span class="nuchip ' + x.k + '" title="' + x.t.replace(/[<>&"]/g, '') + '">' + x.t.replace(/[<>&]/g, '') + '</span>').join('') : '<span class="nuleeg">Nu klinkt: niets</span>'; }
         requestAnimationFrame(tik);
     };
     requestAnimationFrame(tik);
@@ -12916,6 +13056,35 @@ document.getElementById('startRondleiding').addEventListener('click', startRondl
   </div>
 </div>
 <script src="pioniers/fotos.js"></script>
+<!-- Plugins en de DAW. Elke plugin staat in een eigen map met een plugin.json. -->
+<link rel="stylesheet" href="plugins/kern/plugins.css">
+<link rel="stylesheet" href="daw/daw.css">
+<link rel="stylesheet" href="daw/indeling.css">
+<link rel="stylesheet" href="daw/logic.css">
+<link rel="stylesheet" href="plugins/kern/retro.css">
+<script src="plugins/kern/host.js"></script>
+<script src="plugins/kern/theorie.js"></script>
+<script src="plugins/kern/improvisator.js"></script>
+<script src="plugins/midi/plugin.js"></script>
+<script src="plugins/stemkast/plugin.js"></script>
+<script src="plugins/stemkast/leerpad.js"></script>
+<script src="plugins/theremin/plugin.js"></script>
+<script src="plugins/tekenmachine/plugin.js"></script>
+<script src="plugins/spijker/plugin.js"></script>
+<script src="plugins/kringen/plugin.js"></script>
+<script src="plugins/drone/plugin.js"></script>
+<script src="plugins/echoruimte/plugin.js"></script>
+<script src="plugins/keytar/plugin.js"></script>
+<script src="plugins/vormers/plugin.js"></script>
+<script src="plugins/orkest/plugin.js"></script>
+<script src="plugins/baslijn/plugin.js"></script>
+<script src="plugins/liveperformer/plugin.js"></script>
+<script src="plugins/ingang/plugin.js"></script>
+<script src="daw/motor.js"></script>
+<script src="daw/inserts.js"></script>
+<script src="daw/paneel.js"></script>
+<script src="daw/indeling.js"></script>
+<script src="daw/logic.js"></script>
 
 <footer class="creatievoet" id="creatie">
   <div class="creatiebinnen">
