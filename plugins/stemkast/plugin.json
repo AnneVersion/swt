@@ -1,0 +1,16 @@
+{
+ "id": "stemkast",
+ "naam": "Stemkast",
+ "soort": "instrument",
+ "uitleg": "Synth met vier stemmen, vocoder, arpeggiator en improvisator, met het Leerpad voor je eigen synth",
+ "bestanden": [
+  "plugin.js",
+  "leerpad.js"
+ ],
+ "nodig": [
+  "kern/host.js",
+  "kern/improvisator.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-01"
+}
