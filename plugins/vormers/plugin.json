@@ -1,0 +1,16 @@
+{
+ "id": "vormers",
+ "naam": "Vormers",
+ "soort": "effect",
+ "uitleg": "Tekenbare curven in de maat die het geluid vormen: volume, filter, pan, breedte, kraak, drive, ruis, vloeibaar, galm en tijd (naar ShaperBox)",
+ "bestanden": [
+  "plugin.js",
+  "vormer-processor.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-11",
+ "naar": "Cableguys ShaperBox, nagebouwd met Web Audio"
+}
