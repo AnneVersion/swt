@@ -1,0 +1,18 @@
+{
+ "id": "liveperformer",
+ "naam": "Live Performer",
+ "soort": "looper",
+ "uitleg": "Looper om muziek te laten ontstaan: lagen opnemen van alles wat klinkt of de microfoon, toeval-stemmen in de toonsoort, effecten per laag, alles naar sporen voor het arrangement",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js",
+  "kern/theorie.js",
+  "orkest/plugin.js",
+  "daw/inserts.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-11",
+ "naar": "loopers en generatieve muziek, in de toonsoort van het nummer"
+}
