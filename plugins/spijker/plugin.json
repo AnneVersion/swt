@@ -1,0 +1,16 @@
+{
+ "id": "spijker",
+ "naam": "Spijker-sequencer",
+ "soort": "sequencer",
+ "uitleg": "Patroonsequencer: geluiden uit de catalogus (drumstel, djembe, percussie), sporen, ritmes per genre, acht patronen, ketting, naar de tijdlijn",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js",
+  "kern/theorie.js"
+ ],
+ "versie": "1.2.0",
+ "datum": "2026-11-11",
+ "naar": "vernoemd naar Anne Spijker"
+}
