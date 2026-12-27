@@ -1,0 +1,16 @@
+{
+ "id": "baslijn",
+ "naam": "Baslijn",
+ "soort": "sequencer",
+ "uitleg": "Snel een vette baslijn: stijl, toonsoort, akkoordenschema, eigen bas-synth, naar pad en tijdlijn",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js",
+  "kern/theorie.js"
+ ],
+ "versie": "1.0.0",
+ "datum": "2026-11-11",
+ "naar": "speelwijzen van de bas, geen riffs"
+}
