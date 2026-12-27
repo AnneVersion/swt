@@ -1,0 +1,14 @@
+{
+ "id": "midi",
+ "naam": "Midi",
+ "soort": "gereedschap",
+ "uitleg": "Je eigen keyboard of synth in de studio: aansluiten, spelen, opnemen, klankwissels terugsturen",
+ "bestanden": [
+  "plugin.js"
+ ],
+ "nodig": [
+  "kern/host.js"
+ ],
+ "versie": "1.1.0",
+ "datum": "2026-11-11"
+}
